@@ -1,0 +1,23 @@
+name: Research reproducibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exp-001:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test experiment metrics and determinism
+        working-directory: experiments/EXP-001-adaptive-prioritisation
+        run: python -m unittest -v
+      - name: Run baseline experiment
+        working-directory: experiments/EXP-001-adaptive-prioritisation
+        run: python run.py --seeds 5 --cases 100 --noise 0.15 --output /tmp/exp-001-results.json
