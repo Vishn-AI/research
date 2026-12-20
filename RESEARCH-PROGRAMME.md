@@ -61,7 +61,7 @@ Every report states the research question and hypotheses; related work and the g
 ## Immediate sequence
 
 - **EXP-001:** Test whether feedback-adaptive prioritisation improves ranking quality over a fixed deterministic policy in a controlled synthetic environment, and measure stability under noisy feedback.
-- **EXP-002:** Test evidence-gated verification under missing, stale and contradictory source records.
+- **EXP-002:** Test evidence-carrying operational state under delayed, corrected and contradictory records; compare mutable state, append-only event log, bitemporal ledger, and evidence-bound runtime verification. See the dated research note. The proposed integration is not claimed as novel.
 - **EXP-003:** Compare single-process and specialist decomposition under bounded task budgets and injected worker failures.
 - **EXP-004:** Evaluate persistent operational memory under corrections, superseding evidence and delayed events.
 
