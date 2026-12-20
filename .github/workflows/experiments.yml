@@ -21,3 +21,16 @@ jobs:
       - name: Run baseline experiment
         working-directory: experiments/EXP-001-adaptive-prioritisation
         run: python run.py --seeds 5 --cases 100 --noise 0.15 --output /tmp/exp-001-results.json
+  exp-002:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test evidence-bound decision simulator
+        working-directory: experiments/EXP-002-evidence-bound-decisions
+        run: python -m unittest -v
+      - name: Run reproducibility benchmark
+        working-directory: experiments/EXP-002-evidence-bound-decisions
+        run: python run.py --seeds 5 --cases 100 --output /tmp/exp-002-results.json
