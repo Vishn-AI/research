@@ -13,6 +13,9 @@ The programme studies mechanisms, not marketing claims. Research outputs disting
 4. Adaptation: feedback, policy revision, learning under distribution shift and regression control.
 5. Evaluation: reliability, calibration, robustness, cost, latency, human oversight and reproducibility.
 
+## Current research notes
+- [Evidence-carrying operational state — initial literature review and EXP-002 hypothesis](research-notes/2026-12-20-evidence-carrying-operational-state.md). Status: hypothesis formation; no empirical result or novelty claim.
+
 ## First experiment
 [EXP-001 — Adaptive prioritisation under changing operational conditions](experiments/EXP-001-adaptive-prioritisation/README.md)
 
