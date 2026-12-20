@@ -1,68 +1,73 @@
 # Vishn AI Research Programme
 
-**Version:** 0.1  
-**Status:** Programme definition; hypotheses are not findings.
+**Version:** 0.2  
+**Status:** Research programme; hypotheses are not findings.
 
 ## Purpose
 
 Develop and test mechanisms for business-operations intelligence that can construct and maintain operational state, identify consequential changes, coordinate bounded specialist processes, and verify the effects of permitted work.
 
-The central question is not whether a model can produce a plausible answer. It is whether a system can repeatedly move from incomplete, changing evidence to a justified decision and a verified operational result while respecting authority and resource constraints.
+The central question is whether a system can move from incomplete, changing evidence to a justified decision and verified operational result while respecting authority and resource constraints.
 
 ## Research thesis
 
-A capable operational intelligence system requires more than a language-model call or a collection of role prompts. It needs explicit state, typed evidence, memory with provenance, control policies, task lifecycle management, coordination, independent verification and feedback.
-
-This is a research thesis. Each component must be evaluated separately and as part of the complete system.
+A capable operational intelligence system may require explicit state, typed evidence, provenance-aware memory, control policies, task lifecycle management, coordination, independent verification and feedback. This is a thesis to test, not an established claim that a particular architecture is necessary or novel.
 
 ## Questions
 
 ### RQ1 — Operational state
-What representation can preserve the distinction between observed events, verified facts, assumptions, commitments, decisions, actions and outcomes while remaining updateable as new evidence arrives?
+What representation preserves distinctions between observed events, verified facts, assumptions, commitments, decisions, actions and outcomes while remaining revisable?
 
 ### RQ2 — Coordination
-When does decomposition into specialised workers improve task quality, latency or cost compared with a single-process baseline? What coordination overhead, failure propagation and duplicated work does decomposition introduce?
+When does specialist decomposition improve quality, latency or cost against a single-process baseline? What coordination overhead and failure propagation does it introduce?
 
 ### RQ3 — Verification
 Which claims and actions can be checked deterministically? How should the system behave when evidence is missing, conflicting, stale or inaccessible?
 
 ### RQ4 — Adaptation
-Can operational prioritisation policies adapt to feedback and changing conditions without overfitting to noisy labels, amplifying biased feedback or regressing on previously reliable cases?
+Can prioritisation adapt to feedback and changing conditions without overfitting, amplifying biased feedback or regressing?
 
 ### RQ5 — Reliability
-How do reliability and utility change under partial failures, delayed events, duplicate inputs, tenant boundaries, limited context, rate limits and interrupted execution?
+How do reliability and utility change under partial failures, delayed events, duplicate inputs, tenant boundaries, rate limits and interrupted execution?
+
+### RQ6 — Operational control
+Can a controller bind consequential actions to a versioned evidence state, declared authority, explicit preconditions, execution-time revalidation and observable postconditions without imposing unacceptable blocking or delay?
 
 ## Method
 
-1. Define the task and operational setting before selecting a model or implementation.
-2. Establish a simple deterministic baseline.
-3. Define metrics, test splits and failure conditions before running experiments.
-4. Use synthetic data for controlled mechanism tests; use appropriately governed real-world data only when consent, privacy and security permit.
-5. Compare against meaningful baselines, including no-op and single-process alternatives.
-6. Repeat experiments across fixed seeds and report dispersion.
+1. Define the task and operating assumptions before implementation.
+2. Establish deterministic and single-process baselines.
+3. Predeclare metrics, splits and failure conditions.
+4. Use synthetic data for mechanism tests; use governed real-world data only with appropriate consent, privacy and security controls.
+5. Include counter-baselines and competing explanations.
+6. Repeat across fixed seeds and report dispersion.
 7. Inspect error classes, not only aggregate scores.
-8. Preserve code, configuration, generated data, raw results and commit references.
-9. Replicate promising results in a separate implementation or dataset before making broad claims.
+8. Preserve code, configuration, generated data, results and source commit.
+9. Independently replicate promising results before generalising.
 
 ## Evidence hierarchy
 
-- **Level 0 — Proposal:** an idea, design or untested hypothesis.
-- **Level 1 — Executable prototype:** code runs, but behaviour has not been evaluated adequately.
+- **Level 0 — Proposal:** untested idea or hypothesis.
+- **Level 1 — Executable prototype:** code runs; behaviour not adequately evaluated.
 - **Level 2 — Controlled experiment:** defined task, baseline, repeatable procedure and measured results.
-- **Level 3 — Replicated result:** an independent rerun or distinct implementation confirms the result.
-- **Level 4 — Operational evidence:** governed real-world deployment with measured outcomes, failure analysis and appropriate review.
+- **Level 3 — Replicated result:** independent rerun or implementation confirms the result.
+- **Level 4 — Operational evidence:** governed deployment with measured outcomes and failure analysis.
 
-A higher level does not follow automatically from a lower one. A successful software test is not a scientific result. A controlled simulation is not customer evidence.
+A higher level does not follow automatically. Software tests are not scientific validation. Synthetic experiments are not customer evidence.
+
+## Current experiments
+
+- **EXP-001 — Adaptive prioritisation:** compare fixed and feedback-adaptive ranking under a synthetic distribution shift and noisy feedback.
+- **EXP-002 — Evidence-bound operational decisions:** compare latest-arrival state, authority-aware decision-time state and evidence-bound execution-time revalidation under delayed and contradictory approval records. Protocol 0.1 demonstrates a synthetic trade-off: fewer false authorisations under a trusted-authority assumption, but lower execution rate. It does not establish real-world reliability or novelty.
+- **EXP-003 — Specialist coordination:** compare single-process and specialist decomposition under bounded budgets and injected worker failures.
+- **EXP-004 — Persistent operational memory:** test corrections, superseding evidence, delayed events and historical reconstruction.
+
+The sequence is provisional. Results may invalidate assumptions or redirect the programme.
 
 ## Publication template
 
-Every report states the research question and hypotheses; related work and the gap; system description and implementation version; dataset source, generation, split and exclusions; baselines, metrics and statistical procedure; environment, dependencies, seeds and commands; results, uncertainty and error analysis; limitations and threats to validity; and reproduction instructions with source commit.
+Every report states the research question and hypotheses; prior work and gap; precise model; implementation version; data source or generator; baselines and metrics; statistical procedure; environment, dependencies and seeds; results and uncertainty; error analysis; limitations; next falsifiable test; and reproduction instructions.
 
-## Immediate sequence
+## Research integrity
 
-- **EXP-001:** Test whether feedback-adaptive prioritisation improves ranking quality over a fixed deterministic policy in a controlled synthetic environment, and measure stability under noisy feedback.
-- **EXP-002:** Test evidence-carrying operational state under delayed, corrected and contradictory records; compare mutable state, append-only event log, bitemporal ledger, and evidence-bound runtime verification. See the dated research note. The proposed integration is not claimed as novel.
-- **EXP-003:** Compare single-process and specialist decomposition under bounded task budgets and injected worker failures.
-- **EXP-004:** Evaluate persistent operational memory under corrections, superseding evidence and delayed events.
-
-The sequence is provisional. Results may change the order or invalidate underlying assumptions.
+Separate established prior work, reproduced results, hypotheses, experimental observations and conjectures. Never claim novelty from an unexhaustive search. Never describe a synthetic benchmark as customer evidence. Website publication requires sufficient support and a concise statement of uncertainty.
