@@ -1,0 +1,47 @@
+name: EXP-004 research cycle
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: Number of synthetic cases
+        required: false
+        default: "1000"
+  push:
+    branches:
+      - research/exp-004-temporal-provenance-protocol
+    paths:
+      - "experiments/EXP-004-temporal-provenance/**"
+      - ".github/workflows/exp004.yml"
+  pull_request:
+    paths:
+      - "experiments/EXP-004-temporal-provenance/**"
+      - ".github/workflows/exp004.yml"
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  reference-experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        working-directory: experiments/EXP-004-temporal-provenance
+        run: python -m unittest -v
+      - name: Run deterministic pilot
+        working-directory: experiments/EXP-004-temporal-provenance
+        env:
+          CASES: ${{ github.event.inputs.cases || '1000' }}
+        run: python run.py --cases "$CASES" --seed-start 0 --output results/pilot.json
+      - name: Upload pilot record
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp004-pilot-${{ github.run_id }}
+          path: experiments/EXP-004-temporal-provenance/results/pilot.json
+          if-no-files-found: error
