@@ -7,6 +7,12 @@ on:
         description: Number of synthetic cases
         required: false
         default: "1000"
+  push:
+    branches:
+      - research/exp-004-temporal-provenance-protocol
+    paths:
+      - "experiments/EXP-004-temporal-provenance/**"
+      - ".github/workflows/exp004.yml"
   pull_request:
     paths:
       - "experiments/EXP-004-temporal-provenance/**"
