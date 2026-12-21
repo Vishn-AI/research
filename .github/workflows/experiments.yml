@@ -34,3 +34,16 @@ jobs:
       - name: Run reproducibility benchmark
         working-directory: experiments/EXP-002-evidence-bound-decisions
         run: python run.py --seeds 5 --cases 100 --output /tmp/exp-002-results.json
+  exp-003:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test bitemporal semantic cases
+        working-directory: experiments/EXP-003-bitemporal-authority
+        run: python -m unittest -v
+      - name: Run semantic case suite
+        working-directory: experiments/EXP-003-bitemporal-authority
+        run: python run.py
