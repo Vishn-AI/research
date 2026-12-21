@@ -40,6 +40,7 @@ Vishn is part of a larger personal undertaking, AEIOS. AEIOS is private and is n
 - [EXP-001 — Adaptive prioritisation](experiments/EXP-001-adaptive-prioritisation/README.md). Synthetic mechanism simulation; no customer evidence.
 - [EXP-002 — Evidence-bound operational decisions](experiments/EXP-002-evidence-bound-decisions/README.md). Synthetic delayed-correction experiment; conservative blocking/throughput trade-off observed.
 - [EXP-003 — Bitemporal authority selection](experiments/EXP-003-bitemporal-authority/README.md). Six deterministic semantic cases; demonstrates a stale-authority counterexample, not a performance improvement.
+- [EXP-004 — Temporal provenance under operational faults](experiments/EXP-004-temporal-provenance/PROTOCOL.md). Preregistered G0 protocol; no execution or result claimed.
 
 ## Publication standard
 
