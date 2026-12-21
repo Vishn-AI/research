@@ -1,5 +1,5 @@
 import unittest
-from run import authority_only, bitemporal_authority, cases, evaluate, latest_arrival
+from run import authority_only, bitemporal_authority, cases, evaluate
 
 
 class BitemporalProjectionTests(unittest.TestCase):
@@ -26,8 +26,9 @@ class BitemporalProjectionTests(unittest.TestCase):
     def test_suite_is_deterministic_and_complete(self):
         first, second = evaluate(), evaluate()
         self.assertEqual(first, second)
-        self.assertEqual(first["summary"]["bitemporal_authority"]["correct"], 6)
+        self.assertEqual(first["summary"]["latest_arrival"]["correct"], 5)
         self.assertEqual(first["summary"]["authority_only"]["correct"], 4)
+        self.assertEqual(first["summary"]["bitemporal_authority"]["correct"], 6)
 
 
 if __name__ == "__main__":
