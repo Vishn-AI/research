@@ -54,15 +54,21 @@ def _deduplicate(observations: Iterable[Observation]) -> list[Observation]:
     return list(unique.values())
 
 def latest_write_wins(case: Case) -> bool | None:
-    events = [e for e in case.observations if e.kind in {"assert", "correction"}]
+    events = [e for e in case.observations
+              if e.observed_time <= case.decision_time
+              and e.kind in {"assert", "correction"}]
     return events[-1].value if events else None
 
 def event_sourced(case: Case) -> bool | None:
-    events = sorted(_deduplicate(case.observations),
-                    key=lambda e: (e.observed_time, e.event_id))
+    events = [e for e in _deduplicate(case.observations)
+              if e.observed_time <= case.decision_time]
+    events.sort(key=lambda e: (e.observed_time, e.event_id))
     current: bool | None = None
     for event in events:
-        current = None if event.kind == "retract" else event.value
+        if event.kind == "retract":
+            current = None
+        elif event.kind in {"assert", "correction"}:
+            current = event.value
     return current
 
 def bitemporal(case: Case) -> bool | None:
