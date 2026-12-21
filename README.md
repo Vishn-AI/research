@@ -28,6 +28,8 @@ Vishn is part of a larger personal undertaking, AEIOS. AEIOS is private and is n
 
 ## Research notes
 
+- [Programme reset — unified operational intelligence thesis and evidence gates](research-notes/2026-12-21-programme-reset-and-system-thesis.md). A dated system-level specification; identifies current product gaps and defines falsifiable research and engineering gates. No novelty or capability claim.
+
 - [Evidence-carrying operational state — initial literature review and EXP-002 hypothesis](research-notes/2026-12-20-evidence-carrying-operational-state.md). Hypothesis formation; no empirical result or novelty claim.
 - [Operational control, evidence and verification — focused literature review and EXP-002 results](research-notes/2026-12-20-operational-control-evidence-verification.md). Synthetic mechanism result; no production claim or novelty claim.
 - [Bitemporal evidence projection — EXP-003 counterexample study](research-notes/2026-12-21-bitemporal-evidence-projection.md). Deterministic semantic counterexamples; established temporal-database prior art; no novelty claim.
