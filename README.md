@@ -4,6 +4,10 @@ Public research record for Vishn AI. Research investigates mechanisms, not marke
 
 **Central question:** How can an intelligent operational system maintain a grounded model of a changing business, coordinate specialised work and establish whether work produced a correct result?
 
+## Public research boundary
+
+Vishn is part of a larger personal undertaking, AEIOS. AEIOS is private and is not a public research programme or subject of Vishn publications. Public research must be independently intelligible, inspectable and valuable on its own terms. See [PUBLIC-RESEARCH-BOUNDARY.md](PUBLIC-RESEARCH-BOUNDARY.md) for publication rules.
+
 ## Programme tracks
 
 1. Competitive intelligence: evidence-based study of existing systems and market developments.
