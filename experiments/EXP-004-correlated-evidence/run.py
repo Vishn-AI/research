@@ -46,11 +46,18 @@ def predict_flat_majority(reports: list[dict]) -> bool:
 
 def predict_group_balanced(reports: list[dict]) -> bool:
     """One vote per declared upstream provenance group."""
-    by_group: dict[int, list[bool]] = {}
+    by_group: dict[int, list[dict]] = {}
     for item in reports:
-        by_group.setdefault(int(item["group"]), []).append(bool(item["value"]))
-    group_votes = [sum(values) * 2 >= len(values) for values in by_group.values()]
-    return sum(group_votes) * 2 >= len(group_votes)
+        by_group.setdefault(int(item["group"]), []).append(item)
+    group_votes = []
+    for items in by_group.values():
+        values = [bool(item["value"]) for item in items]
+        if sum(values) * 2 == len(values):
+            selected = max(items, key=lambda item: (item["authority"], item["source"]))
+            group_votes.append(bool(selected["value"]))
+        else:
+            group_votes.append(sum(values) * 2 > len(values))
+    return sum(group_votes) * 2 > len(group_votes)
 
 
 def predict_authority(reports: list[dict]) -> bool:
