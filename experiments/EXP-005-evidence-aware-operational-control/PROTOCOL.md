@@ -251,7 +251,7 @@ Synthetic results must be labelled synthetic. No customer or production claim fo
 
 ## 12. Current status and next gate
 
-**Current status: G0 protocol draft.** No simulator, confirmatory run, statistical result or novelty finding is claimed by this document.
+**Current status: G0 — protocol and reference mechanism draft.** A first fail-closed DVE reference implementation now exists in [VishnAI core](https://github.com/Vishn-AI/VishnAI/tree/main/engine/decision-validity-envelope.js), is wired into the micro-operation runtime for external operations, and has regression tests for evidence drift, authority revocation/version change, policy drift, scope and precondition mismatch, fencing, idempotency and envelope replay. Core CI passed on commit `894ee5ce7684ab1218ea39045c6662d01dcafc11`. This is implementation evidence only. The simulator, baseline comparison, confirmatory experiment, statistical result, independent replication and novelty finding do not yet exist.
 
 Next:
 1. Complete a systematic literature and benchmark review.
