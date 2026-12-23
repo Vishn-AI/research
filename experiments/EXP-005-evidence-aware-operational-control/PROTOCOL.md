@@ -238,7 +238,7 @@ Before claiming novelty, complete a documented search across primary papers, ben
 ## 11. Reproduction package
 
 The eventual release must contain:
-- simulator source and versioned task schemas;
+- simulator source and versioned task schemas (`exp-005-dve/` is the initial development harness);
 - all baseline implementations;
 - prompts and model configuration manifests;
 - raw event traces and scored outputs, subject to safety and privacy review;
@@ -251,7 +251,7 @@ Synthetic results must be labelled synthetic. No customer or production claim fo
 
 ## 12. Current status and next gate
 
-**Current status: G0 — protocol and reference mechanism draft.** A first fail-closed DVE reference implementation now exists in [VishnAI core](https://github.com/Vishn-AI/VishnAI/tree/main/engine/decision-validity-envelope.js), is wired into the micro-operation runtime for external operations, and has regression tests for evidence drift, authority revocation/version change, policy drift, scope and precondition mismatch, fencing, idempotency and envelope replay. Core CI passed on commit `894ee5ce7684ab1218ea39045c6662d01dcafc11`. This is implementation evidence only. The simulator, baseline comparison, confirmatory experiment, statistical result, independent replication and novelty finding do not yet exist.
+**Current status: G0 — protocol and reference mechanism draft.** A first fail-closed DVE reference implementation now exists in [VishnAI core](https://github.com/Vishn-AI/VishnAI/tree/main/engine/decision-validity-envelope.js), is wired into the micro-operation runtime for external operations, and has regression tests for evidence drift, authority revocation/version change, policy drift, scope and precondition mismatch, fencing, idempotency and envelope replay. Core CI passed on commit `894ee5ce7684ab1218ea39045c6662d01dcafc11`. This is implementation evidence only. A first deterministic synthetic development simulator now exists in [`exp-005-dve/`](https://github.com/Vishn-AI/research/tree/main/exp-005-dve), with six policy variants, declared event rates, explicit false-blocking and validation-cost measures, model assumptions, regression tests and a GitHub Actions check. It is not a validated operational workload model. The simulator's event rates are arbitrary development parameters; no confirmatory experiment, statistical result, independent replication or novelty finding exists.
 
 Next:
 1. Complete a systematic literature and benchmark review.
