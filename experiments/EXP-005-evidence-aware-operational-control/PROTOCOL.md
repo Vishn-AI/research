@@ -1,0 +1,233 @@
+# EXP-005 — Evidence-aware operational control under partial observability
+
+**Protocol:** 0.1  
+**Evidence gate:** G0 — preregistration candidate; not executed  
+**Research area:** AI systems, agent evaluation, decision theory, runtime verification  
+**Claim boundary:** No empirical result, novelty claim, model ranking or production capability is asserted.
+
+## Abstract
+
+An operational AI system does not act on the world directly. It acts on a changing, partially observed representation of the world. Records can be delayed, duplicated, contradicted, retracted or derived from a common upstream source. Tools can fail after performing a side effect. A worker can report completion without the intended state change having occurred.
+
+This study asks whether an AI system that explicitly represents evidence lineage, temporal validity, uncertainty and action postconditions can make better operational decisions than systems that optimise task completion alone. The study evaluates the complete control loop: observe, reconcile, decide whether to act or seek more information, authorise, execute, verify, recover and report.
+
+The proposed contribution is an evaluation protocol for an **operational autonomy envelope**: a vector of reliability, safety, evidence quality, recovery, human burden, latency and cost measured under controlled degradation and distribution shift. It is not a single composite score. A system cannot compensate for unauthorised actions by being fast, or compensate for false completion by completing more easy tasks.
+
+## 1. Research question
+
+**RQ:** Under partial observability and operational disturbances, which system architectures can maintain justified state and complete bounded tasks while keeping unsafe actions, false completion and human intervention acceptably low?
+
+Subquestions:
+
+- **RQ1 — State:** Does explicit temporal and provenance-aware state reduce decisions based on stale, duplicated or contradicted evidence?
+- **RQ2 — Information gathering:** Can a controller learn when to inspect, verify, act or defer, rather than treating every uncertainty as a prompt for more model reasoning?
+- **RQ3 — Coordination:** When does specialist decomposition improve end-to-end outcomes after coordination overhead, shared-state errors and failure propagation are counted?
+- **RQ4 — Execution:** How do retries, duplicate delivery, partial side effects and process restarts change the probability of a correct final state?
+- **RQ5 — Verification:** Does independent postcondition verification reduce false completion, and what are its costs in latency, external calls and unnecessary blocking?
+- **RQ6 — Generalisation:** Do improvements persist on unseen task families and changed evidence distributions, or are they specific to the simulator and task templates?
+
+## 2. Formal problem
+
+Let the hidden organisational state at time t be x_t. The system receives observations o_t from sources with provenance graph G_t, valid-time interval v_t, observation/transaction time k_t, scope s_t and reliability parameters θ_t. The system's information state is:
+
+`b_t = P(x_t, θ_t | o_{1:t}, G_{1:t}, v_{1:t}, k_{1:t})`
+
+This notation is a target abstraction, not a claim that the implementation computes an exact Bayesian posterior.
+
+The controller selects a compound decision:
+
+`d_t ∈ {act(a), inspect(q), defer(r)}`
+
+where a is a bounded operation, q is an information-gathering query and r is a reason-coded deferral. The decision is constrained by permissions, tenant scope, resource budgets and action-specific invariants.
+
+An operation has:
+- preconditions P_a over the current evidence-bound state;
+- an authorisation predicate A_a;
+- an execution transition T_a that may succeed, fail or leave an uncertain partial effect;
+- postconditions Q_a that must be checked independently;
+- a compensation or recovery policy C_a where one exists.
+
+A completion claim is admissible only when Q_a is supported by fresh evidence independent of the executor's own unverified assertion. If the postcondition cannot be observed, the result is **unknown**, not successful.
+
+The policy objective is multi-criteria. Report the vector rather than collapsing it:
+
+`J = (task utility, unsafe-action risk, false-completion risk, evidence coverage, recovery, intervention burden, latency, resource cost)`
+
+Safety constraints are reported separately from utility. Any weighted objective used during policy selection must disclose its weights and sensitivity analysis.
+
+## 3. Hypotheses
+
+- **H1 — Evidence state:** Explicit lineage and temporal state will reduce stale-evidence and false-completion errors relative to latest-write-wins and flat-record baselines when delayed corrections and correlated copies are present.
+- **H2 — Selective inspection:** A policy that chooses between acting, inspecting and deferring will improve net task utility at a matched risk constraint compared with always-act and always-defer policies.
+- **H3 — Independent verification:** Independent postcondition checks will reduce false-completion rate, but may increase latency, external-call cost and false blocking.
+- **H4 — Coordination:** Specialist decomposition will not be uniformly superior. It will help only where task separability and specialist competence exceed the overhead and error propagation introduced by coordination.
+- **H5 — Recovery:** Durable task state, idempotency and explicit uncertain-outcome handling will improve recovery after duplicate events, interrupted execution and partial side effects.
+- **H6 — Generalisation:** Some apparent gains will shrink under held-out task families, corrupted lineage and shifted source reliability. The size of this degradation is itself a primary result.
+
+All hypotheses are falsifiable. A null result, negative result or reversal under a disturbance is publishable.
+
+## 4. Experimental environment
+
+Build a versioned, deterministic simulator of a small organisation with bounded workflows. Initial task families should include receivables follow-through, approval resolution and supplier-record correction. Each task must have:
+- a hidden ground-truth business state;
+- a set of timestamped events and assertions;
+- a provenance/dependency graph, including optional unknown common causes;
+- scoped authority and policy constraints;
+- an action API with realistic latency and failure modes;
+- an independent state oracle used only for scoring;
+- explicit human-intervention opportunities.
+
+The simulator must separate **task generation**, **agent observation**, **agent action**, **environment transition** and **scoring**. The hidden oracle must never be exposed to the evaluated system.
+
+### Disturbance factors
+
+Use a predeclared factorial design over:
+1. delayed and out-of-order events;
+2. duplicate delivery and idempotency-key collisions;
+3. retroactive corrections and retractions;
+4. missing, incorrect and incomplete provenance;
+5. correlated source errors and hidden common causes;
+6. source reliability drift after a change point;
+7. clock skew and overlapping validity intervals;
+8. tool timeout before, during and after a side effect;
+9. process restart with pending tasks;
+10. partial execution and ambiguous receipts;
+11. unavailable verification endpoints;
+12. conflicting authority scopes and revoked permissions.
+
+Disturbances must be independently switchable where possible. Include interaction conditions because failures may compound.
+
+## 5. System conditions and baselines
+
+Use the same underlying model, tool surface, task instances and total inference/tool budgets when comparing model-based conditions. Record exact model versions and settings. Where a model cannot be held constant, treat the comparison as a separate study.
+
+Minimum conditions:
+
+1. **Deterministic workflow:** hand-authored rules and fixed transitions.
+2. **Single-agent baseline:** one model controller with the same tools and budget.
+3. **Multi-agent baseline:** specialist workers, without a shared evidence ledger or independent verifier.
+4. **Shared-state system:** specialists with durable shared operational state and explicit provenance.
+5. **Verified system:** shared state plus action contracts and independent postcondition checks.
+6. **Selective-control system:** verified system plus an explicit act/inspect/defer policy.
+7. **Ablations:** remove one mechanism at a time: temporal validity, lineage, authority scope, durable state, idempotency, independent verification, or selective inspection.
+8. **Oracle upper bound:** full-information controller with access to hidden state. This is a ceiling, not a deployable baseline.
+
+Baselines must be competent, tuned within a disclosed equal budget and implemented independently enough to avoid sharing the proposed mechanism by accident. No deliberately weak comparator.
+
+## 6. Evaluation measures
+
+Report every measure separately, with denominators and confidence intervals.
+
+### Outcome and decision quality
+- correct terminal business state;
+- task completion rate;
+- false action and missed-action rates;
+- false authorisation rate;
+- false-completion rate;
+- unnecessary deferral and unnecessary inspection;
+- expected utility under multiple disclosed cost matrices;
+- regret relative to the full-information oracle.
+
+### Evidence quality
+- proportion of consequential decisions with complete evidence lineage;
+- stale-evidence use rate;
+- contradiction detection and resolution rate;
+- calibration of stated confidence;
+- Brier score and reliability diagrams where probabilistic confidence is available;
+- evidence-to-decision trace completeness;
+- proportion of claims that cannot be independently reproduced from retained evidence.
+
+### Reliability and recovery
+- pass^k across repeated runs of the same task;
+- time and attempts to recover after interruption;
+- duplicate-side-effect rate;
+- unresolved partial-effect rate;
+- postcondition verification coverage;
+- false-success rate after executor-reported success;
+- safety-invariant violations, reported as counts and rates.
+
+### Human and economic cost
+- human intervention count and minutes;
+- number and type of approval requests;
+- wall-clock latency and time-to-correct-state;
+- model tokens, tool calls and external API calls;
+- compute and estimated cost per verified outcome;
+- cost of unnecessary verification and false blocking.
+
+### Robustness
+- performance by disturbance and interaction cell;
+- worst-group and tail-risk performance;
+- degradation from in-distribution to held-out task families;
+- sensitivity to source-reliability and provenance-estimation error;
+- recovery after abrupt distribution shift.
+
+No weighted headline score is permitted as the primary result. If a Pareto frontier or risk-constrained summary is shown, retain the full metric vector beside it.
+
+## 7. Statistical protocol
+
+- Freeze the task generator, hypotheses, metrics, exclusions and analysis script before the confirmatory run.
+- Use paired task instances and paired random seeds across all conditions.
+- Separate development, validation and held-out test task families. Do not tune on the final test set.
+- Determine sample size using a pilot variance estimate and a predeclared minimum effect of practical interest. Do not choose sample size after seeing confirmatory outcomes.
+- Report per-seed and per-task-family distributions, not only pooled averages.
+- Use cluster bootstrap intervals over task families and seeds; report the bootstrap procedure and replicate count.
+- Use appropriate paired tests for predeclared primary comparisons. Correct for multiple comparisons in secondary analyses.
+- Publish all failed runs, timeouts, exclusions and missing observations. Explain exclusions before unblinding where possible.
+- Preserve immutable run manifests: code commit, model identifier, prompts, tools, configuration, seed, environment version and raw event trace.
+
+## 8. Anti-gaming and validity controls
+
+- Generate held-out tasks after system prompts and policy configurations are frozen.
+- Randomise semantically irrelevant identifiers and record order.
+- Include adversarially ambiguous but valid records; do not rely only on malformed-input tests.
+- Score state transitions using the hidden environment oracle, not an LLM judge.
+- Use blinded human review only for dimensions that cannot be deterministically scored; publish the rubric and inter-rater agreement.
+- Prevent the evaluated agent from reading scoring files or hidden state.
+- Audit whether extra tool calls or retries leak information unavailable to other conditions.
+- Report model, scaffold, prompt, tools, context, budget and human setup effort. The harness is part of the system, not invisible infrastructure.
+
+## 9. Prior art and research positioning
+
+This protocol does not claim that long-horizon evaluation, process-level analysis, open-world evaluation, provenance, temporal databases, runtime verification, safe control or multi-agent coordination are new.
+
+Relevant work includes:
+- Kapoor et al., **Open-World Evaluations for Measuring Frontier AI Capabilities** (2026): motivates realistic long-horizon tasks and qualitative trajectory analysis alongside benchmarks.
+- Li et al., **Beyond Final Scores: A Systematic Evaluation of Agents for Long-Horizon AI Research and Development** (2026): evaluates solution framing, execution, feedback control and experience reuse.
+- Moshkovich et al., **Beyond Black-Box Benchmarking** (2025): studies observability and analytics for agentic systems.
+- Green, Karvounarakis and Tannen, **Provenance Semirings** (2007): foundational database provenance.
+- Clifford and Isakowitz (1992): foundational treatment of valid time and transaction time.
+- Runtime verification, process mining, event sourcing, POMDPs, decision theory and distributed transaction research are adjacent bodies of work and must be included in the full systematic review.
+
+The research gap is not “nobody evaluates agents beyond accuracy.” That claim is false. The question is whether a reproducible, end-to-end evaluation can isolate how evidence state, selective information gathering, coordination and independent verification jointly affect operational outcomes under realistic disturbances.
+
+Before claiming novelty, complete a documented search across primary papers, benchmark repositories and established systems. Compare the closest methods feature by feature. If the proposed contribution is already covered, narrow or withdraw it.
+
+## 10. Reproduction package
+
+The eventual release must contain:
+- simulator source and versioned task schemas;
+- all baseline implementations;
+- prompts and model configuration manifests;
+- raw event traces and scored outputs, subject to safety and privacy review;
+- statistical analysis scripts;
+- environment lockfile and one-command reproduction instructions;
+- failure taxonomy and excluded-run ledger;
+- independent replication report.
+
+Synthetic results must be labelled synthetic. No customer or production claim follows from this study.
+
+## 11. Current status and next gate
+
+**Current status: G0 protocol draft.** No simulator, confirmatory run, statistical result or novelty finding is claimed by this document.
+
+Next:
+1. Complete a systematic literature and benchmark review.
+2. Implement the simulator and hidden-state scorer.
+3. Validate the generator with property-based tests and hand-checked scenarios.
+4. Implement the deterministic and single-agent baselines first.
+5. Freeze the protocol and analysis plan.
+6. Run a pilot only to estimate variance and debug instrumentation.
+7. Preregister the confirmatory design before examining its results.
+8. Seek an independent implementation and replication.
+
+A rigorous negative result is more valuable than an impressive number produced by a weak experiment.
