@@ -36,7 +36,7 @@ This is deliberately controlled. It isolates the effect of duplicated evidence; 
 ## Policies
 
 1. **Flat majority:** each record contributes one vote. A group with six descendants can contribute six times the weight of a group with one.
-2. **Group-balanced:** records are first reduced to a within-group majority; each declared upstream group then contributes one vote.
+2. **Group-balanced:** records are first reduced to a within-group majority; each declared upstream group then contributes one vote. An even-sized within-group tie is resolved by that group's highest-authority record, avoiding a fixed preference for either Boolean class.
 3. **Highest authority:** select the single record with the highest declared authority rank.
 
 The policies receive the same records. No policy sees the ground truth.
