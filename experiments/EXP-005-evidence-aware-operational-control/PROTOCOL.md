@@ -1,6 +1,6 @@
 # EXP-005 — Evidence-aware operational control under partial observability
 
-**Protocol:** 0.1  
+**Protocol:** 0.2  
 **Evidence gate:** G0 — preregistration candidate; not executed  
 **Research area:** AI systems, agent evaluation, decision theory, runtime verification  
 **Claim boundary:** No empirical result, novelty claim, model ranking or production capability is asserted.
@@ -55,18 +55,51 @@ The policy objective is multi-criteria. Report the vector rather than collapsing
 
 Safety constraints are reported separately from utility. Any weighted objective used during policy selection must disclose its weights and sensitivity analysis.
 
-## 3. Hypotheses
+## 3. Candidate mechanism: Decision Validity Envelope
+
+The broad system study needs a sharper primary systems question. The candidate is **decision validity across time**: a decision may become invalid between observation, authorisation and the external side effect because its evidence, authority, scope or policy assumptions have changed.
+
+A **Decision Validity Envelope (DVE)** is a machine-checkable record binding an operation to:
+- the evidence snapshot and dependency lineage used to justify it;
+- evidence valid-time and observation-time bounds;
+- the authority principal, scope, delegation chain and revocation/version epoch;
+- tenant and resource scope;
+- policy version and relevant constraints;
+- action preconditions and expected postconditions;
+- idempotency/fencing token and expiry or maximum staleness;
+- the independent verification method required after execution.
+
+At the execution boundary, a runtime gate revalidates the envelope. If a material evidence dependency, authority epoch, policy version, scope or precondition has changed, the operation must be rejected or recomputed and re-authorised. An uncertain side effect enters an explicit unknown/recovery state.
+
+This mechanism is a **candidate**, not a novelty claim. It is adjacent to optimistic concurrency control, capability security, leases, fencing tokens, transaction validation and time-of-check/time-of-use defenses. EXP-005 must compare against these mechanisms directly. If DVE is only a renamed combination of established controls, the contribution claim must be withdrawn.
+
+### Primary question
+
+Under asynchronous changes between decision and execution, does DVE reduce stale-evidence and stale-authority side effects compared with check-once execution, evidence-only revalidation, authority-only revalidation, ordinary optimistic version checks, and full DVE plus independent postcondition verification?
+
+Primary outcomes:
+- invalid or stale side effects per eligible operation;
+- false authorisation rate;
+- correct-and-safe terminal state;
+- false-completion rate;
+- unnecessary abort/re-authorisation rate;
+- recovery after timeout or partial effect;
+- latency, external calls and human approval burden.
+
+The expected trade-off is explicit: strict revalidation may prevent unsafe operations while also blocking valid work. Both effects must be measured.
+
+## 4. Hypotheses
 
 - **H1 — Evidence state:** Explicit lineage and temporal state will reduce stale-evidence and false-completion errors relative to latest-write-wins and flat-record baselines when delayed corrections and correlated copies are present.
 - **H2 — Selective inspection:** A policy that chooses between acting, inspecting and deferring will improve net task utility at a matched risk constraint compared with always-act and always-defer policies.
 - **H3 — Independent verification:** Independent postcondition checks will reduce false-completion rate, but may increase latency, external-call cost and false blocking.
 - **H4 — Coordination:** Specialist decomposition will not be uniformly superior. It will help only where task separability and specialist competence exceed the overhead and error propagation introduced by coordination.
 - **H5 — Recovery:** Durable task state, idempotency and explicit uncertain-outcome handling will improve recovery after duplicate events, interrupted execution and partial side effects.
-- **H6 — Generalisation:** Some apparent gains will shrink under held-out task families, corrupted lineage and shifted source reliability. The size of this degradation is itself a primary result.
+- **H6 — Generalisation:** Some apparent gains will shrink under held-out task families, corrupted lineage and shifted source reliability. The size of this degradation is itself a primary result.\n- **H7 — Decision validity:** DVE will reduce stale-evidence or stale-authority side effects relative to check-once and single-dimension revalidation baselines under asynchronous changes.\n- **H8 — Revalidation cost:** DVE will increase some combination of latency, unnecessary aborts, external calls or human approvals; its practical value depends on the measured safety/throughput frontier.
 
 All hypotheses are falsifiable. A null result, negative result or reversal under a disturbance is publishable.
 
-## 4. Experimental environment
+## 5. Experimental environment
 
 Build a versioned, deterministic simulator of a small organisation with bounded workflows. Initial task families should include receivables follow-through, approval resolution and supplier-record correction. Each task must have:
 - a hidden ground-truth business state;
@@ -97,7 +130,7 @@ Use a predeclared factorial design over:
 
 Disturbances must be independently switchable where possible. Include interaction conditions because failures may compound.
 
-## 5. System conditions and baselines
+## 6. System conditions and baselines
 
 Use the same underlying model, tool surface, task instances and total inference/tool budgets when comparing model-based conditions. Record exact model versions and settings. Where a model cannot be held constant, treat the comparison as a separate study.
 
@@ -114,7 +147,7 @@ Minimum conditions:
 
 Baselines must be competent, tuned within a disclosed equal budget and implemented independently enough to avoid sharing the proposed mechanism by accident. No deliberately weak comparator.
 
-## 6. Evaluation measures
+## 7. Evaluation measures
 
 Report every measure separately, with denominators and confidence intervals.
 
@@ -163,7 +196,7 @@ Report every measure separately, with denominators and confidence intervals.
 
 No weighted headline score is permitted as the primary result. If a Pareto frontier or risk-constrained summary is shown, retain the full metric vector beside it.
 
-## 7. Statistical protocol
+## 8. Statistical protocol
 
 - Freeze the task generator, hypotheses, metrics, exclusions and analysis script before the confirmatory run.
 - Use paired task instances and paired random seeds across all conditions.
@@ -175,7 +208,7 @@ No weighted headline score is permitted as the primary result. If a Pareto front
 - Publish all failed runs, timeouts, exclusions and missing observations. Explain exclusions before unblinding where possible.
 - Preserve immutable run manifests: code commit, model identifier, prompts, tools, configuration, seed, environment version and raw event trace.
 
-## 8. Anti-gaming and validity controls
+## 9. Anti-gaming and validity controls
 
 - Generate held-out tasks after system prompts and policy configurations are frozen.
 - Randomise semantically irrelevant identifiers and record order.
@@ -186,23 +219,23 @@ No weighted headline score is permitted as the primary result. If a Pareto front
 - Audit whether extra tool calls or retries leak information unavailable to other conditions.
 - Report model, scaffold, prompt, tools, context, budget and human setup effort. The harness is part of the system, not invisible infrastructure.
 
-## 9. Prior art and research positioning
+## 10. Prior art and research positioning
 
 This protocol does not claim that long-horizon evaluation, process-level analysis, open-world evaluation, provenance, temporal databases, runtime verification, safe control or multi-agent coordination are new.
 
 Relevant work includes:
-- Kapoor et al., **Open-World Evaluations for Measuring Frontier AI Capabilities** (2026): motivates realistic long-horizon tasks and qualitative trajectory analysis alongside benchmarks.
-- Li et al., **Beyond Final Scores: A Systematic Evaluation of Agents for Long-Horizon AI Research and Development** (2026): evaluates solution framing, execution, feedback control and experience reuse.
+- Kapoor et al., [**Open-World Evaluations for Measuring Frontier AI Capabilities**](https://arxiv.org/abs/2605.20520) (2026): motivates realistic long-horizon tasks and qualitative trajectory analysis alongside benchmarks.
+- Li et al., [**Beyond Final Scores: A Systematic Evaluation of Agents for Long-Horizon AI Research and Development**](https://arxiv.org/abs/2608.13417) (2026): evaluates solution framing, execution, feedback control and experience reuse.\n- Sun et al., [**What Did the Agent Actually Do? Evidence-Grounded Oversight for Long-Horizon Agents**](https://arxiv.org/abs/2610.06406) (2026): AgentMonBench studies consequential decision monitoring and evidence localization.\n- Zhang and Ma, [**Progress Drift: Auditing False Progress in Long-Horizon LLM Agents**](https://aclanthology.org/2026.aacl-short.22.pdf) (2026): ProgressBench evaluates intermediate progress claims against observable evidence.\n- Pilditch et al., [**Transect: Retaining Observability for Long-Horizon LLM Agent Evaluations**](https://arxiv.org/abs/2610.08364) (2026): studies trace observability across long and multi-agent runs.\n- [**Strategic Verification for Long-Running LLM Agents**](https://www.mdpi.com/2673-6470/6/4/95) (2026): studies adaptive verification allocation and lifecycle checks.\n- Wang et al., [**From Agent Traces to Trust: Evidence Tracing and Execution Provenance in LLM Agents**](https://arxiv.org/abs/2606.04990) (2026): surveys evidence tracing and execution provenance.\n- [**Do Verifier Judgments Survive Abstraction?**](https://borowiecki.dev/pdf/2611.18471) (2026): measures verification transport failures across abstraction boundaries.\n- Saridakis, [**Agentic Execution Assurance**](https://saridakisstamatischristos.github.io/publications/agentic-execution-assurance/agentic-execution-assurance.pdf) (2026): develops observation-bounded certification and runtime enforcement.
 - Moshkovich et al., **Beyond Black-Box Benchmarking** (2025): studies observability and analytics for agentic systems.
 - Green, Karvounarakis and Tannen, **Provenance Semirings** (2007): foundational database provenance.
 - Clifford and Isakowitz (1992): foundational treatment of valid time and transaction time.
 - Runtime verification, process mining, event sourcing, POMDPs, decision theory and distributed transaction research are adjacent bodies of work and must be included in the full systematic review.
 
-The research gap is not “nobody evaluates agents beyond accuracy.” That claim is false. The question is whether a reproducible, end-to-end evaluation can isolate how evidence state, selective information gathering, coordination and independent verification jointly affect operational outcomes under realistic disturbances.
+The research gap is not “nobody evaluates agents beyond accuracy.” That claim is false. The candidate focal question is narrower: whether decision validity can be preserved across the interval between evidence observation, authority checking and an external side effect when those assumptions change asynchronously. The prior-art map is incomplete; distributed transaction validation, capability revocation, leases, fencing tokens, policy enforcement and TOCTOU defenses must be reviewed before any novelty claim.
 
 Before claiming novelty, complete a documented search across primary papers, benchmark repositories and established systems. Compare the closest methods feature by feature. If the proposed contribution is already covered, narrow or withdraw it.
 
-## 10. Reproduction package
+## 11. Reproduction package
 
 The eventual release must contain:
 - simulator source and versioned task schemas;
@@ -216,7 +249,7 @@ The eventual release must contain:
 
 Synthetic results must be labelled synthetic. No customer or production claim follows from this study.
 
-## 11. Current status and next gate
+## 12. Current status and next gate
 
 **Current status: G0 protocol draft.** No simulator, confirmatory run, statistical result or novelty finding is claimed by this document.
 
