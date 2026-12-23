@@ -1,0 +1,12 @@
+{
+  "name": "vishn-exp-005-dve",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test exp-005-dve/simulator.test.mjs",
+    "simulate": "node exp-005-dve/simulator.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
