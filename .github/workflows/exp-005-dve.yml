@@ -1,0 +1,29 @@
+name: EXP-005 DVE simulator checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "exp-005-dve/**"
+      - ".github/workflows/exp-005-dve.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "exp-005-dve/**"
+      - ".github/workflows/exp-005-dve.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run simulator regression tests
+        run: npm test
+      - name: Run bounded smoke simulation
+        run: npm run simulate -- 1000 20261223
