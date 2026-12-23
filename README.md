@@ -32,7 +32,7 @@ The research programme connects five technical questions:
 | EXP-004 — Correlated evidence | Executed synthetic study | Known provenance; binary assertions |
 | EXP-005 — Evidence-aware operational control | G0 protocol draft | Not executed; no results claimed |
 
-See [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the programme and [PUBLIC-RESEARCH-BOUNDARY.md](PUBLIC-RESEARCH-BOUNDARY.md) for publication rules.
+See [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
 
 ## Research standard
 
