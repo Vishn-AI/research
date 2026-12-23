@@ -1,54 +1,67 @@
-# Vishn AI Research
+# Vishn Research
 
-Public research record for Vishn AI. Research investigates mechanisms, not marketing claims.
+**Scope:** Scientific research and engineering for AI systems that operate business workflows.
 
-**Central question:** How can an intelligent operational system maintain a grounded model of a changing business, coordinate specialised work and establish whether work produced a correct result?
+Vishn studies a difficult systems problem: how can an AI system maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work across tools and specialists, and establish that the intended result actually occurred?
 
-## Public research boundary
+The programme is not a collection of AI topics or a claim of general intelligence. Each publication must define a precise problem, engage with prior work, expose its assumptions, compare competent baselines and publish enough evidence for independent scrutiny.
 
-Vishn is part of a larger personal undertaking, AEIOS. AEIOS is private and is not a public research programme or subject of Vishn publications. Public research must be independently intelligible, inspectable and valuable on its own terms. See [PUBLIC-RESEARCH-BOUNDARY.md](PUBLIC-RESEARCH-BOUNDARY.md) for publication rules.
+## Research thesis
 
-## Programme tracks
+Operational AI must be evaluated as a closed-loop system, not as a language model response. The system observes a partially visible environment, updates state, selects an intervention or requests more information, executes through fallible tools, verifies the resulting state and handles uncertainty when the outcome cannot be established.
 
-1. Competitive intelligence: evidence-based study of existing systems and market developments.
-2. Independent intelligence and cybernetics: feedback control, internal state, adaptation and system-level behaviour.
-3. Business operations: commitments, transactions, processes, dependencies, exceptions and outcomes.
-4. Technical architecture: specialist coordination, memory, data contracts, persistence and execution boundaries.
-5. Scientific research: mathematical models, falsifiable hypotheses, reproducible experiments and failure analysis.
-6. Commercial intelligence: buyer problems, workflow economics, adoption constraints and measured value.
+This thesis is a research question. It is not yet a demonstrated capability or a novelty claim.
 
-## Current research areas
+## Programme
 
-- Operational representation: state, events, commitments, evidence, provenance and memory.
-- Decision and coordination: decomposition, specialist allocation, scheduling, resource limits and recovery.
-- Verification: evidence-grounded claims, action preconditions, postconditions and outcome attribution.
-- Adaptation: feedback, policy revision and regression control.
-- Evaluation: reliability, calibration, robustness, cost, latency, oversight and reproducibility.
-- Self-model integrity: capability declarations, runtime health, unknown-state preservation and bounded adaptation proposals.
+The research programme connects five technical questions:
 
-## Research notes
+1. **State and evidence:** How should a system represent facts, events, provenance, time, authority, uncertainty and correction?
+2. **Decision and information:** When should it act, inspect, ask for approval or defer?
+3. **Coordination:** When does specialist decomposition improve outcomes after overhead and failure propagation?
+4. **Execution and verification:** How can it act under retries, partial effects, duplicate delivery and uncertain receipts, then verify postconditions independently?
+5. **Adaptation:** How can it change policies from attributable outcomes without overfitting, hiding regressions or expanding permissions?
 
-- [Programme reset — unified operational intelligence thesis and evidence gates](research-notes/2026-12-21-programme-reset-and-system-thesis.md). A dated system-level specification; identifies current product gaps and defines falsifiable research and engineering gates. No novelty or capability claim.
+## Current research record
 
-- [Evidence-carrying operational state — initial literature review and EXP-002 hypothesis](research-notes/2026-12-20-evidence-carrying-operational-state.md). Hypothesis formation; no empirical result or novelty claim.
-- [Operational control, evidence and verification — focused literature review and EXP-002 results](research-notes/2026-12-20-operational-control-evidence-verification.md). Synthetic mechanism result; no production claim or novelty claim.
-- [Bitemporal evidence projection — EXP-003 counterexample study](research-notes/2026-12-21-bitemporal-evidence-projection.md). Deterministic semantic counterexamples; established temporal-database prior art; no novelty claim.
-- [EXP-004 — Correlated evidence and false independence](experiments/EXP-004-correlated-evidence/README.md). Executed synthetic study of how shared upstream provenance changes the value of record-level voting; includes reproducible code, tests, three baselines and explicit limitations.
-- [Runtime self-model and guarded adaptation](research-notes/2026-12-21-runtime-self-model-and-guarded-adaptation.md). Engineering increment and testable hypotheses; no consciousness, self-evolution or novelty claim.
+| Work | Status | Evidence boundary |
+|---|---|---|
+| EXP-001 — Adaptive prioritisation | Protocol / implementation | No generalisation claim |
+| EXP-002 — Evidence-bound decisions | Executed synthetic study | Known-authority simulator only |
+| EXP-003 — Bitemporal authority | Executed semantic study | Six constructed histories; not a statistical estimate |
+| EXP-004 — Correlated evidence | Executed synthetic study | Known provenance; binary assertions |
+| EXP-005 — Evidence-aware operational control | G0 protocol draft | Not executed; no results claimed |
 
-## Experiments
+See [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the programme and [PUBLIC-RESEARCH-BOUNDARY.md](PUBLIC-RESEARCH-BOUNDARY.md) for publication rules.
 
-- [EXP-001 — Adaptive prioritisation](experiments/EXP-001-adaptive-prioritisation/README.md). Synthetic mechanism simulation; no customer evidence.
-- [EXP-002 — Evidence-bound operational decisions](experiments/EXP-002-evidence-bound-decisions/README.md). Synthetic delayed-correction experiment; conservative blocking/throughput trade-off observed.
-- [EXP-003 — Bitemporal authority selection](experiments/EXP-003-bitemporal-authority/README.md). Six deterministic semantic cases; demonstrates a stale-authority counterexample, not a performance improvement.
-- [EXP-004 — Correlated evidence and false independence](experiments/EXP-004-correlated-evidence/README.md). 100-seed synthetic evaluation; demonstrates a dependence-dependent trade-off between flat and provenance-grouped voting.
+## Research standard
 
-## Publication standard
+Every study must include:
+- an explicit question and falsifiable hypotheses;
+- a literature review and closest-prior-art comparison;
+- a formal or operational task definition;
+- competent baselines and disclosed tuning budgets;
+- a predeclared protocol, metrics and statistical analysis;
+- repeated trials and uncertainty estimates where appropriate;
+- error, failure and counterexample analysis;
+- reproducible code, configurations and provenance;
+- limitations, alternative explanations and the next falsifiable test.
 
-Every experiment must state a falsifiable question, hypotheses, precise task, meaningful baselines, data provenance, executable code, fixed seeds, metrics, uncertainty, failure analysis and limitations.
+Unit tests establish specified software behaviour on tested inputs. They do not establish scientific validity. Synthetic studies establish behaviour only within their generators. Real-world claims require governed operational evidence and independent outcome measurement.
 
-No synthetic benchmark is a customer result. No prototype is described as autonomous or independent without an operational definition and evidence. No novelty claim is made without a careful prior-art comparison.
+## Evidence gates
 
-## Reproducibility
+- **G0 — Specification:** question, prior art, assumptions, hypotheses and protocol.
+- **G1 — Implementation:** executable system, tests and reproducible environment.
+- **G2 — Controlled evaluation:** baselines, repeated trials, uncertainty and error analysis.
+- **G3 — Independent replication:** separate implementation or independent rerun.
+- **G4 — Operational validation:** governed use with independently verified outcomes.
+- **G5 — Public claim:** claim limited to the evidence actually established.
 
-Use documented commands and accessible dependencies. Preserve deterministic data generation, machine-readable results, runtime environment and source commit. Research may inform implementation; implementation alone does not validate a research hypothesis.
+A paper, code repository or passing CI check does not automatically advance a study to a higher gate.
+
+## Research integrity
+
+No invented results, fabricated citations, unearned novelty claims, hidden failed runs or unsupported comparisons with other laboratories. We will not claim to be ahead of Anthropic or any other research organisation without a fair, independently inspectable comparison on a defined task.
+
+The goal is not to sound advanced. It is to produce work that survives expert criticism.
