@@ -29,6 +29,15 @@ class EvidenceDependenceTests(unittest.TestCase):
         self.assertTrue(predict_flat_majority(reports))
         self.assertFalse(predict_group_balanced(reports))
 
+    def test_group_tie_uses_highest_authority_within_group(self):
+        reports = [
+            {"value": False, "group": 0, "authority": 9, "source": "a"},
+            {"value": True, "group": 0, "authority": 4, "source": "b"},
+            {"value": False, "group": 1, "authority": 1, "source": "c"},
+            {"value": False, "group": 2, "authority": 1, "source": "d"},
+        ]
+        self.assertFalse(predict_group_balanced(reports))
+
     def test_authority_policy_selects_highest_authority(self):
         reports = [
             {"value": False, "group": 0, "authority": 5, "source": "a"},
