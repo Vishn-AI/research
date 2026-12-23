@@ -1,0 +1,54 @@
+{
+  "protocol": "EXP-004-v0.1",
+  "seeds": 100,
+  "cases_per_seed": 1000,
+  "group_sizes": [
+    6,
+    2,
+    1
+  ],
+  "within_group_copy_probability": {
+    "0.0": {
+      "flat_majority": {
+        "accuracy_mean": 0.97168,
+        "accuracy_sd": 0.005308
+      },
+      "group_balanced": {
+        "accuracy_mean": 0.92273,
+        "accuracy_sd": 0.007799
+      },
+      "highest_authority": {
+        "accuracy_mean": 0.78476,
+        "accuracy_sd": 0.013155
+      }
+    },
+    "0.5": {
+      "flat_majority": {
+        "accuracy_mean": 0.8985,
+        "accuracy_sd": 0.009419
+      },
+      "group_balanced": {
+        "accuracy_mean": 0.89343,
+        "accuracy_sd": 0.008839
+      },
+      "highest_authority": {
+        "accuracy_mean": 0.78085,
+        "accuracy_sd": 0.011564
+      }
+    },
+    "1.0": {
+      "flat_majority": {
+        "accuracy_mean": 0.77912,
+        "accuracy_sd": 0.012282
+      },
+      "group_balanced": {
+        "accuracy_mean": 0.87602,
+        "accuracy_sd": 0.01096
+      },
+      "highest_authority": {
+        "accuracy_mean": 0.77912,
+        "accuracy_sd": 0.012282
+      }
+    }
+  }
+}
