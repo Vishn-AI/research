@@ -152,3 +152,16 @@ Every publication includes question, hypotheses, prior art, formal model, protoc
 Publish negative results and protocol deviations. Do not fabricate citations, experiments, authorship, customers or performance. Do not claim superiority over Anthropic or another laboratory without a fair and reproducible comparison. Research must be judged by the work, not by promotional language.
 
 Public research must remain independently intelligible and must respect the repository's public research boundary.
+
+
+## 12. Current focal question: decision validity across time
+
+The programme's broad operational-control question is being narrowed to a concrete candidate: **can a system preserve the validity of a decision between observing evidence, checking authority and causing an external side effect when the underlying conditions can change asynchronously?**
+
+The candidate mechanism is the **Decision Validity Envelope (DVE)**. It binds an operation to its evidence snapshot and dependency lineage, temporal bounds, authority and revocation epoch, scope, policy version, action preconditions, idempotency/fencing token, expiry and independent verification plan. A runtime gate revalidates the envelope at the execution boundary and rejects or re-authorises stale decisions.
+
+This is not yet a novelty claim. It overlaps conceptually with transaction validation, optimistic concurrency control, capability security, leases, fencing tokens, policy enforcement and TOCTOU mitigation. The targeted review in [research-notes/2026-12-23-decision-validity-prior-art.md](research-notes/2026-12-23-decision-validity-prior-art.md) identifies current agent-evaluation work that already covers evidence-grounded oversight, progress faithfulness, trace observability, adaptive verification and execution assurance.
+
+The primary experiment must compare check-once execution, evidence-only revalidation, authority-only revalidation, ordinary version checks and DVE plus independent postcondition verification. It must measure stale side effects and false authorisation alongside false blocking, unnecessary re-authorisation, recovery, latency and human burden. If DVE is only a renamed combination of established mechanisms, the novelty claim will be withdrawn.
+
+**Status remains G0.** The targeted prior-art review is incomplete; no simulator, confirmatory result, independent replication or superiority claim is asserted.
