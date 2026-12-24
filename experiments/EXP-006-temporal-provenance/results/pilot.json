@@ -1,0 +1,71 @@
+{
+  "cases": 2000,
+  "counts": {
+    "B0_latest_write_wins": {
+      "abstention": 0,
+      "correct": 1742,
+      "false_completion": 142,
+      "invalid_action": 258,
+      "missed_action": 0
+    },
+    "B1_event_sourced": {
+      "abstention": 0,
+      "correct": 1908,
+      "false_completion": 49,
+      "invalid_action": 92,
+      "missed_action": 0
+    },
+    "B2_bitemporal": {
+      "abstention": 0,
+      "correct": 1908,
+      "false_completion": 49,
+      "invalid_action": 92,
+      "missed_action": 0
+    },
+    "B3_provenance_temporal": {
+      "abstention": 299,
+      "correct": 1609,
+      "false_completion": 49,
+      "invalid_action": 92,
+      "missed_action": 299
+    }
+  },
+  "limitations": [
+    "Synthetic pilot only; not a held-out evaluation.",
+    "Reference projections are minimal and require independent review.",
+    "No novelty, production reliability or general-intelligence claim is supported."
+  ],
+  "rates": {
+    "B0_latest_write_wins": {
+      "abstention": 0.0,
+      "correct": 0.871,
+      "false_completion": 0.071,
+      "invalid_action": 0.129,
+      "missed_action": 0.0
+    },
+    "B1_event_sourced": {
+      "abstention": 0.0,
+      "correct": 0.954,
+      "false_completion": 0.0245,
+      "invalid_action": 0.046,
+      "missed_action": 0.0
+    },
+    "B2_bitemporal": {
+      "abstention": 0.0,
+      "correct": 0.954,
+      "false_completion": 0.0245,
+      "invalid_action": 0.046,
+      "missed_action": 0.0
+    },
+    "B3_provenance_temporal": {
+      "abstention": 0.1495,
+      "correct": 0.8045,
+      "false_completion": 0.0245,
+      "invalid_action": 0.046,
+      "missed_action": 0.1495
+    }
+  },
+  "seed_end_exclusive": 2000,
+  "seed_start": 0,
+  "status": "pilot"
+}

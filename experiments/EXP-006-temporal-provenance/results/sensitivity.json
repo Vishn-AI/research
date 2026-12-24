@@ -1,0 +1,300 @@
+{
+  "experiment": "EXP-006",
+  "analysis_status": "post_pilot_exploratory_sensitivity_not_preregistered",
+  "analysis_commit_note": "Exploratory analysis added after observing reference pilot; uses disjoint seed range 100000+ for scenario blocks.",
+  "scenarios": {
+    "decision_time_4_reference": {
+      "seed_start": 100000,
+      "cases": 10000,
+      "decision_time": 4,
+      "correction_visible_fraction": 0.0,
+      "baselines": {
+        "B0_latest_write_wins": {
+          "counts": {
+            "correct": 8709,
+            "invalid_action": 1291,
+            "false_completion": 645,
+            "abstention": 0,
+            "missed_action": 0
+          },
+          "rates": {
+            "correct": 0.8709,
+            "invalid_action": 0.1291,
+            "false_completion": 0.0645,
+            "abstention": 0.0,
+            "missed_action": 0.0
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.12267,
+              0.135815
+            ],
+            "correct": [
+              0.864185,
+              0.87733
+            ]
+          }
+        },
+        "B1_event_sourced": {
+          "counts": {
+            "correct": 9483,
+            "invalid_action": 517,
+            "false_completion": 244,
+            "abstention": 0,
+            "missed_action": 0
+          },
+          "rates": {
+            "correct": 0.9483,
+            "invalid_action": 0.0517,
+            "false_completion": 0.0244,
+            "abstention": 0.0,
+            "missed_action": 0.0
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.04753,
+              0.056214
+            ],
+            "correct": [
+              0.943786,
+              0.95247
+            ]
+          }
+        },
+        "B2_bitemporal": {
+          "counts": {
+            "correct": 9483,
+            "invalid_action": 517,
+            "false_completion": 244,
+            "abstention": 0,
+            "missed_action": 0
+          },
+          "rates": {
+            "correct": 0.9483,
+            "invalid_action": 0.0517,
+            "false_completion": 0.0244,
+            "abstention": 0.0,
+            "missed_action": 0.0
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.04753,
+              0.056214
+            ],
+            "correct": [
+              0.943786,
+              0.95247
+            ]
+          }
+        },
+        "B3_provenance_temporal": {
+          "counts": {
+            "correct": 7981,
+            "invalid_action": 517,
+            "false_completion": 244,
+            "abstention": 1502,
+            "missed_action": 1502
+          },
+          "rates": {
+            "correct": 0.7981,
+            "invalid_action": 0.0517,
+            "false_completion": 0.0244,
+            "abstention": 0.1502,
+            "missed_action": 0.1502
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.04753,
+              0.056214
+            ],
+            "correct": [
+              0.790119,
+              0.805852
+            ]
+          }
+        }
+      },
+      "paired_b3_comparisons": {
+        "B3_vs_B0_latest_write_wins__invalid_action": {
+          "b3_only": 0,
+          "other_only": 774,
+          "mcnemar_exact_p": 2.013e-233
+        },
+        "B3_vs_B0_latest_write_wins__correct": {
+          "b3_only": 0,
+          "other_only": 728,
+          "mcnemar_exact_p": 1.416e-219
+        },
+        "B3_vs_B1_event_sourced__invalid_action": {
+          "b3_only": 0,
+          "other_only": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "B3_vs_B1_event_sourced__correct": {
+          "b3_only": 0,
+          "other_only": 1502,
+          "mcnemar_exact_p": "< 1e-300"
+        },
+        "B3_vs_B2_bitemporal__invalid_action": {
+          "b3_only": 0,
+          "other_only": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "B3_vs_B2_bitemporal__correct": {
+          "b3_only": 0,
+          "other_only": 1502,
+          "mcnemar_exact_p": "< 1e-300"
+        }
+      }
+    },
+    "decision_time_6_corrections_visible": {
+      "seed_start": 200000,
+      "cases": 10000,
+      "decision_time": 6,
+      "correction_visible_fraction": 0.0703,
+      "baselines": {
+        "B0_latest_write_wins": {
+          "counts": {
+            "correct": 8872,
+            "invalid_action": 1128,
+            "false_completion": 573,
+            "abstention": 0,
+            "missed_action": 0
+          },
+          "rates": {
+            "correct": 0.8872,
+            "invalid_action": 0.1128,
+            "false_completion": 0.0573,
+            "abstention": 0.0,
+            "missed_action": 0.0
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.106748,
+              0.11915
+            ],
+            "correct": [
+              0.88085,
+              0.893252
+            ]
+          }
+        },
+        "B1_event_sourced": {
+          "counts": {
+            "correct": 9646,
+            "invalid_action": 354,
+            "false_completion": 174,
+            "abstention": 0,
+            "missed_action": 0
+          },
+          "rates": {
+            "correct": 0.9646,
+            "invalid_action": 0.0354,
+            "false_completion": 0.0174,
+            "abstention": 0.0,
+            "missed_action": 0.0
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.031953,
+              0.039204
+            ],
+            "correct": [
+              0.960796,
+              0.968047
+            ]
+          }
+        },
+        "B2_bitemporal": {
+          "counts": {
+            "correct": 9646,
+            "invalid_action": 354,
+            "false_completion": 174,
+            "abstention": 0,
+            "missed_action": 0
+          },
+          "rates": {
+            "correct": 0.9646,
+            "invalid_action": 0.0354,
+            "false_completion": 0.0174,
+            "abstention": 0.0,
+            "missed_action": 0.0
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.031953,
+              0.039204
+            ],
+            "correct": [
+              0.960796,
+              0.968047
+            ]
+          }
+        },
+        "B3_provenance_temporal": {
+          "counts": {
+            "correct": 8483,
+            "invalid_action": 354,
+            "false_completion": 174,
+            "abstention": 1163,
+            "missed_action": 1163
+          },
+          "rates": {
+            "correct": 0.8483,
+            "invalid_action": 0.0354,
+            "false_completion": 0.0174,
+            "abstention": 0.1163,
+            "missed_action": 0.1163
+          },
+          "wilson95": {
+            "invalid_action": [
+              0.031953,
+              0.039204
+            ],
+            "correct": [
+              0.841135,
+              0.855197
+            ]
+          }
+        }
+      },
+      "paired_b3_comparisons": {
+        "B3_vs_B0_latest_write_wins__invalid_action": {
+          "b3_only": 0,
+          "other_only": 774,
+          "mcnemar_exact_p": 2.013e-233
+        },
+        "B3_vs_B0_latest_write_wins__correct": {
+          "b3_only": 174,
+          "other_only": 563,
+          "mcnemar_exact_p": 1.181e-48
+        },
+        "B3_vs_B1_event_sourced__invalid_action": {
+          "b3_only": 0,
+          "other_only": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "B3_vs_B1_event_sourced__correct": {
+          "b3_only": 0,
+          "other_only": 1163,
+          "mcnemar_exact_p": "< 1e-300"
+        },
+        "B3_vs_B2_bitemporal__invalid_action": {
+          "b3_only": 0,
+          "other_only": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "B3_vs_B2_bitemporal__correct": {
+          "b3_only": 0,
+          "other_only": 1163,
+          "mcnemar_exact_p": "< 1e-300"
+        }
+      }
+    }
+  },
+  "interpretation_boundary": [
+    "Synthetic generator only; binary ground truth with four constructed sources.",
+    "Sensitivity scenarios and decision_time=6 were specified after inspecting pilot code and pilot results; treat as hypothesis-generating, not confirmatory.",
+    "B3 abstention is counted explicitly; lower invalid action is meaningless without abstention and missed action rates."
+  ]
+}
