@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+/literature/literature.sqlite
+/experiments/EXP-007-teacher-guided-skill-learning/results/per-seed.json

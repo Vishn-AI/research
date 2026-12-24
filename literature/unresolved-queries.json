@@ -1,0 +1,21 @@
+[
+  {
+    "key": "vaswani2017",
+    "doi": "10.5555/3295222.3295349",
+    "topic": "transformers",
+    "reason": "ACM Digital Library mirror DOI prefix 10.5555 not registered in Crossref (Crossref /works/10.5555/3295222.3295349 returns HTTP 404). NeurIPS 2017 proceedings articles for this paper were not assigned Crossref-registered DOIs under their own titles. Related work is covered by Crossref-verified transformer/program-induction papers; not silently substituted.",
+    "rejected_candidates": [
+      {
+        "doi": "10.52202/068431-XXXX",
+        "reason": "Different paper title — rejected by strict title match."
+      }
+    ]
+  },
+  {
+    "key": "brown2020",
+    "doi": "10.5555/3495724.3495883",
+    "topic": "llm_evaluation",
+    "reason": "ACM mirror DOI 10.5555/3495724.3495883 returns HTTP 404 on Crossref; NeurIPS 2020 proceedings DOIs for the GPT-3 paper are not registered in Crossref under this title. External LLM baselines are separately reported as not_run due to missing credentials — this literature gap is disclosed, not hidden.",
+    "rejected_candidates": []
+  }
+]
