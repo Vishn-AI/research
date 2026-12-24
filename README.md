@@ -1,20 +1,24 @@
 # Vishn Research
 
-**Scope:** Scientific research and engineering for AI systems that operate business workflows.
+**Scope:** Foundational and applied research into artificial intelligence and reliable operational systems.
 
-Vishn studies a difficult systems problem: how can an AI system maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work across tools and specialists, and establish that the intended result actually occurred?
+Vishn has two connected research commitments. The **frontier intelligence programme** investigates general capabilities across language, mathematics, science, programming, reasoning, learning, planning and scientific research. The **operational systems programme** studies how an AI system can maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work and establish that an intended result occurred. Sesha is the first application of the latter.
 
-The programme is not a collection of AI topics or a claim of general intelligence. Each publication must define a precise problem, engage with prior work, expose its assumptions, compare competent baselines and publish enough evidence for independent scrutiny.
+The frontier objective is to compete with leading general-purpose systems and contribute original work that advances AI research. This is an ambition, not a claim of current parity or superiority. Each programme must define precise problems, engage with prior work, expose assumptions, compare competent baselines and publish evidence for independent scrutiny.
 
-## Research thesis
+## Frontier intelligence programme
 
-Operational AI must be evaluated as a closed-loop system, not as a language model response. The system observes a partially visible environment, updates state, selects an intervention or requests more information, executes through fallible tools, verifies the resulting state and handles uncertainty when the outcome cannot be established.
+The programme is defined in [FRONTIER-INTELLIGENCE-PROGRAMME.md](FRONTIER-INTELLIGENCE-PROGRAMME.md). It establishes a capability map, research questions, candidate architecture hypotheses, evaluation stages and explicit limits on public claims.
+
+The first shared evaluation instrument is the dependency-free adapter runner in [benchmarks/frontier-eval](benchmarks/frontier-eval/README.md). It records raw outputs, failures, hashes and latency. It does not score answers or establish capability. Domain datasets, validated rubrics, blind review and independent replication remain necessary.
+
+## Applied operational systems research
+
+Operational AI must be evaluated as a closed-loop system, not as a language-model response. The system observes a partially visible environment, updates state, selects an intervention or requests more information, executes through fallible tools, verifies the resulting state and handles uncertainty when the outcome cannot be established.
 
 This thesis is a research question. It is not yet a demonstrated capability or a novelty claim.
 
-## Programme
-
-The research programme connects five technical questions:
+The applied programme connects five technical questions:
 
 1. **State and evidence:** How should a system represent facts, events, provenance, time, authority, uncertainty and correction?
 2. **Decision and information:** When should it act, inspect, ask for approval or defer?
@@ -22,7 +26,7 @@ The research programme connects five technical questions:
 4. **Execution and verification:** How can it act under retries, partial effects, duplicate delivery and uncertain receipts, then verify postconditions independently?
 5. **Adaptation:** How can it change policies from attributable outcomes without overfitting, hiding regressions or expanding permissions?
 
-## Current research record
+## Current applied research record
 
 | Work | Status | Evidence boundary |
 |---|---|---|
@@ -31,8 +35,9 @@ The research programme connects five technical questions:
 | EXP-003 — Bitemporal authority | Executed semantic study | Six constructed histories; not a statistical estimate |
 | EXP-004 — Correlated evidence | Executed synthetic study | Known provenance; binary assertions |
 | EXP-005 — Evidence-aware operational control | G0 protocol draft | Not executed; no results claimed |
+| EXP-006 — Temporal provenance | G1 reference implementation and pilot | Synthetic pilot only; exploratory findings do not establish superiority |
 
-See [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
+See [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the applied programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
 
 ## Research standard
 
