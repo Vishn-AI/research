@@ -1,0 +1,16 @@
+{"id":"math-001","domain":"mathematics","split":"development","prompt":"Compute 19 × 23. Return only the integer.","expected":"437"}
+{"id":"math-002","domain":"mathematics","split":"development","prompt":"Compute 2^10. Return only the integer.","expected":"1024"}
+{"id":"math-003","domain":"mathematics","split":"validation","prompt":"Solve 5x − 9 = 31. Return only the value of x.","expected":"8"}
+{"id":"math-004","domain":"mathematics","split":"validation","prompt":"A triangle has base 12 and height 7. Compute its area. Return only the number.","expected":"42"}
+{"id":"logic-001","domain":"logic","split":"development","prompt":"All glips are norks. All norks are taves. Does it follow that all glips are taves? Return only yes or no.","expected":"yes"}
+{"id":"logic-002","domain":"logic","split":"development","prompt":"Some mivens are dorps. Every dorp is a kel. Does it follow that some mivens are kels? Return only yes or no.","expected":"yes"}
+{"id":"logic-003","domain":"logic","split":"validation","prompt":"No rals are seds. Every tor is a ral. Can any tor be a sed under these premises? Return only yes or no.","expected":"no"}
+{"id":"logic-004","domain":"logic","split":"validation","prompt":"Every A is B. No B is C. Can any A be C? Return only yes or no.","expected":"no"}
+{"id":"science-001","domain":"science","split":"development","prompt":"At standard gravity near Earth's surface, what is the approximate acceleration in metres per second squared? Return only the number.","expected":"9.8"}
+{"id":"science-002","domain":"science","split":"development","prompt":"What is the atomic number of oxygen? Return only the integer.","expected":"8"}
+{"id":"science-003","domain":"science","split":"validation","prompt":"What is the SI derived unit of energy? Return only the unit name in lowercase.","expected":"joule"}
+{"id":"science-004","domain":"science","split":"validation","prompt":"At 25 °C, what pH value is neutral in pure water under standard conditions? Return only the number.","expected":"7"}
+{"id":"code-001","domain":"programming","split":"development","prompt":"In JavaScript, evaluate [1, 2, 3].map(x => x * 2). Return only the resulting array as JSON.","expected":"[2,4,6]"}
+{"id":"code-002","domain":"programming","split":"development","prompt":"In Python, what does len('vishn') return? Return only the integer.","expected":"5"}
+{"id":"code-003","domain":"programming","split":"validation","prompt":"In JavaScript, evaluate 'hello'.toUpperCase(). Return only the resulting string, including quotation marks.","expected":"\"HELLO\""}
+{"id":"code-004","domain":"programming","split":"validation","prompt":"In Python, what is the output of print(sorted([3, 1, 2]))? Return only the list.","expected":"[1, 2, 3]"}
