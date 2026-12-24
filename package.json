@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test exp-005-dve/simulator.test.mjs benchmarks/frontier-eval/runner.test.mjs",
+    "test": "node --test exp-005-dve/simulator.test.mjs benchmarks/frontier-eval/runner.test.mjs benchmarks/frontier-eval/score.test.mjs",
     "simulate": "node exp-005-dve/simulator.mjs",
-    "eval:frontier": "node benchmarks/frontier-eval/runner.mjs"
+    "eval:frontier": "node benchmarks/frontier-eval/runner.mjs",\n    "eval:score": "node benchmarks/frontier-eval/score.mjs"
   },
   "engines": {
     "node": ">=20"
