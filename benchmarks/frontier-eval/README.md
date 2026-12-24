@@ -2,7 +2,7 @@
 
 This directory contains a dependency-free runner for evaluating model or system adapters against versioned task sets. It is infrastructure, not a benchmark result.
 
-The runner records raw outputs, status, latency and SHA-256 hashes. It does not score answers, decide correctness or infer intelligence. Scoring belongs to a separately versioned rubric and, where judgment is required, blinded reviewers.
+The runner records raw outputs, status, latency and SHA-256 hashes. The separate scorer now supports normalized exact-match evaluation, per-domain and per-split breakdowns, missing/failed-result accounting, duplicate detection and explicit holdout gating. It does not assess explanation quality, proofs, calibration or open-ended research quality.
 
 ## Task format
 
@@ -50,4 +50,4 @@ For an explicitly authorised final holdout run, add `--allow-holdout`. Never use
 - Report per-domain results, uncertainty, failures, worst groups and cost. Do not collapse safety-critical failures into a single average.
 - Preserve raw outputs and scoring decisions. Keep evaluator identity separate from system identity during blinded review.
 
-The initial harness deliberately contains no tasks and no leaderboard. Dataset design, prior-art review, contamination controls, scorer validation and independent replication are separate research obligations.
+## Starter task set and scoring\n\nA small public seed set is provided at `datasets/seed-001.jsonl`. It contains hand-authored arithmetic, elementary deductive logic, factual science and code-tracing tasks. It is a smoke-test dataset, not a validated benchmark, and its public answer keys make it unsuitable as a secret holdout set.\n\nRun an adapter and then score the recorded outputs:\n\n```bash\nnode benchmarks/frontier-eval/runner.mjs --tasks benchmarks/frontier-eval/datasets/seed-001.jsonl --adapter ./adapter.mjs --model model-version --out ./results/seed-001.jsonl\nnode benchmarks/frontier-eval/score.mjs --tasks benchmarks/frontier-eval/datasets/seed-001.jsonl --results ./results/seed-001.jsonl --out ./results/seed-001-report.json\n```\n\nScoring uses exact match after trimming and whitespace normalization. It does not award partial credit. Dataset design, prior-art review, contamination controls, scorer validation and independent replication remain separate research obligations.
