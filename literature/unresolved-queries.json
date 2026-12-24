@@ -1,21 +1,43 @@
-[
-  {
-    "key": "vaswani2017",
-    "doi": "10.5555/3295222.3295349",
-    "topic": "transformers",
-    "reason": "ACM Digital Library mirror DOI prefix 10.5555 not registered in Crossref (Crossref /works/10.5555/3295222.3295349 returns HTTP 404). NeurIPS 2017 proceedings articles for this paper were not assigned Crossref-registered DOIs under their own titles. Related work is covered by Crossref-verified transformer/program-induction papers; not silently substituted.",
-    "rejected_candidates": [
-      {
-        "doi": "10.52202/068431-XXXX",
-        "reason": "Different paper title — rejected by strict title match."
+{
+  "generated_at": "2026-12-24T10:12:01Z",
+  "queries": [
+    {
+      "query_key": "vaswani2017",
+      "expected_title": "Attention is all you need",
+      "expected_author": "Vaswani",
+      "expected_year": 2017,
+      "details": {
+        "reason": "no_candidate_passed_doi_author_year_title_checks",
+        "rejected_sample": [
+          {
+            "rejected_doi": "10.18653/v1/n18-2074",
+            "rejected_title": "Self-Attention with Relative Position Representations"
+          }
+        ]
       }
-    ]
-  },
-  {
-    "key": "brown2020",
-    "doi": "10.5555/3495724.3495883",
-    "topic": "llm_evaluation",
-    "reason": "ACM mirror DOI 10.5555/3495724.3495883 returns HTTP 404 on Crossref; NeurIPS 2020 proceedings DOIs for the GPT-3 paper are not registered in Crossref under this title. External LLM baselines are separately reported as not_run due to missing credentials — this literature gap is disclosed, not hidden.",
-    "rejected_candidates": []
-  }
-]
+    },
+    {
+      "query_key": "brown2020",
+      "expected_title": "Language Models are Few-Shot Learners",
+      "expected_author": "Brown",
+      "expected_year": 2020,
+      "details": {
+        "reason": "no_candidate_passed_doi_author_year_title_checks",
+        "rejected_sample": [
+          {
+            "rejected_doi": "10.4324/9781351034784-42",
+            "rejected_title": "Testing Bi/Multilingual Learners"
+          },
+          {
+            "rejected_doi": "10.1007/978-3-030-79143-8_57",
+            "rejected_title": "English Language Proficiency: What is it? and Where do Learners Fit into it?"
+          },
+          {
+            "rejected_doi": "10.1080/23273798.2021.1995612",
+            "rejected_title": "Semantic cues in language learning: an artificial language study with adult and child learners"
+          }
+        ]
+      }
+    }
+  ]
+}

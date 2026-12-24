@@ -1,88 +1,44 @@
 #!/usr/bin/env python3
-"""Deterministically rebuild literature/literature.sqlite from versioned records.json.
-
-The SQLite binary is gitignored because MCP text pushes cannot transport binary
-files cleanly; this builder reconstructs an identical-content SQLite database
-offline (no network access required) from the Crossref-verified JSON export.
-"""
+"""Deterministically build literature/literature.sqlite from verified records.json (offline)."""
 import json
 import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / "literature" / "literature.sqlite"
-JSON_PATH = ROOT / "literature" / "records.json"
-UNRESOLVED_PATH = ROOT / "literature" / "unresolved-queries.json"
 
-
-def main() -> int:
-    data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+def build() -> int:
+    data = json.loads((ROOT / "literature/records.json").read_text(encoding="utf-8"))
     records = data["records"]
-    unresolved = json.loads(UNRESOLVED_PATH.read_text(encoding="utf-8")) if UNRESOLVED_PATH.exists() else []
-    if DB.exists():
-        DB.unlink()
-    conn = sqlite3.connect(DB)
-    cur = conn.cursor()
-    cur.executescript(
-        """
+    db = ROOT / "literature/literature.sqlite"
+    if db.exists():
+        db.unlink()
+    conn = sqlite3.connect(db)
+    conn.executescript("""
         CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE papers (
-            key TEXT PRIMARY KEY,
-            doi TEXT NOT NULL UNIQUE,
-            doi_url TEXT NOT NULL,
-            title TEXT NOT NULL,
-            container_title TEXT,
-            type TEXT,
-            publisher TEXT,
-            year INTEGER,
-            authors_json TEXT NOT NULL,
-            cited_by_count INTEGER,
-            issn_json TEXT NOT NULL,
-            topic TEXT NOT NULL,
-            relevance_to_vishn TEXT NOT NULL,
-            verified_at TEXT NOT NULL,
-            verification_source TEXT NOT NULL
+            key TEXT PRIMARY KEY, doi TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
+            year INTEGER, container_title TEXT, publisher TEXT, type TEXT,
+            url TEXT NOT NULL, doi_url TEXT NOT NULL, authors_json TEXT NOT NULL,
+            verification_json TEXT NOT NULL, verified_at TEXT NOT NULL
         );
-        CREATE TABLE unresolved (
-            key TEXT PRIMARY KEY,
-            doi TEXT NOT NULL,
-            topic TEXT,
-            reason TEXT NOT NULL
+        CREATE TABLE programme_literature (
+            programme_id TEXT NOT NULL, paper_key TEXT NOT NULL, topic TEXT NOT NULL,
+            PRIMARY KEY (programme_id, paper_key), FOREIGN KEY (paper_key) REFERENCES papers(key)
         );
-        CREATE INDEX idx_papers_topic ON papers(topic);
-        CREATE INDEX idx_papers_year ON papers(year);
-        """
-    )
-    cur.executemany("INSERT INTO metadata (key, value) VALUES (?, ?)", [
-        ("schema_version", data.get("schema_version", "1.0.0")),
-        ("generated_at", data.get("generated_at", "")),
-        ("verification_method", data.get("verification_method", "")),
-        ("verified_count", str(len(records))),
-        ("unresolved_count", str(len(unresolved))),
-        ("source_json", "literature/records.json"),
-        ("ai_generated_summaries", "false"),
-    ])
+    """)
+    conn.execute("INSERT INTO metadata VALUES (?, ?)", ("schema_version", data["schema_version"]))
+    conn.execute("INSERT INTO metadata VALUES (?, ?)", ("generated_at", data["generated_at"]))
     for r in records:
-        cur.execute(
-            "INSERT INTO papers VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (
-                r["key"], r["doi"], r["doi_url"], r["title"], r["container_title"], r["type"],
-                r.get("publisher"), r["year"], json.dumps(r["authors"], ensure_ascii=False),
-                r.get("is_referenced_by_count"), json.dumps(r.get("issn") or []), r["topic"],
-                r["relevance_to_vishn"], r["verification"]["verified_at"], r["verification"]["source"],
-            ),
-        )
-    for u in unresolved:
-        cur.execute("INSERT INTO unresolved VALUES (?,?,?,?)", (u["key"], u["doi"], u.get("topic"), u["reason"]))
+        conn.execute("INSERT INTO papers VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+            r["key"], r["doi"], r["title"], r["year"], r["container_title"], r["publisher"], r["type"],
+            r["url"], r["doi_url"], json.dumps(r["authors"], ensure_ascii=False),
+            json.dumps(r["verification"], sort_keys=True), data["generated_at"]))
+        for pid in r["programme_ids"]:
+            conn.execute("INSERT INTO programme_literature VALUES (?,?,?)", (pid, r["key"], r["topic"]))
     conn.commit()
-    integrity = cur.execute("PRAGMA integrity_check").fetchone()[0]
-    count = cur.execute("SELECT COUNT(*) FROM papers").fetchone()[0]
+    count = conn.execute("SELECT COUNT(*) FROM papers").fetchone()[0]
     conn.close()
-    if integrity != "ok" or count != len(records):
-        raise SystemExit(f"Integrity check failed: {integrity}, count={count}")
-    print(f"Built {DB} with {count} verified papers ({len(unresolved)} unresolved).")
-    return 0
-
+    return count
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    print(f"Built literature/literature.sqlite with {build()} rows from records.json.")

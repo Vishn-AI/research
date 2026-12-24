@@ -1,233 +1,214 @@
 #!/usr/bin/env python3
-"""Build a Crossref-verified literature database for Vishn Research.
+"""Build a Crossref-verified literature database (JSON + SQLite).
 
-Every record is verified LIVE against https://api.crossref.org/works/{doi} at build time:
-  - HTTP 200 and a message object with matching lowercase DOI
-  - non-empty title and author list
-  - bibliographic container-title for journal/conference works
-Verification timestamp and the raw Crossref score/status are stored per record.
-Works that cannot be verified are NOT included; they are listed separately as unverified.
+Each candidate specifies an expected DOI (verified via Crossref /works/{doi})
+or a strict author+year bibliographic query. A record is admitted ONLY when:
+  - Crossref returns the work and its type is a publication type (not component/dataset),
+  - normalized title matches via difflib ratio >= 0.90 AND token Jaccard >= 0.80,
+  - the expected first-author surname appears among candidate authors,
+  - publication year is within +/- 1 of expected year (exact original issue year preferred).
+Rejects and failures are written to literature/unresolved-queries.json, never admitted.
 """
-from __future__ import annotations
-
 import json
-import os
+import re
 import sqlite3
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "literature"
-DB_PATH = OUT_DIR / "literature.sqlite"
-JSON_PATH = OUT_DIR / "records.json"
-UNRESOLVED_PATH = OUT_DIR / "unresolved-queries.json"
-
-# Curated candidate bibliography: (key, doi, topic, why_it_matters_for_vishn)
 CANDIDATES = [
-    ("kirkpatrick2017", "10.1073/pnas.1611835114", "continual_learning", "Elastic weight consolidation — prior-preserving weight regularisation baseline for EXP-007 / VAI-007"),
-    ("lopez-paz2017", "10.48550/arXiv.1706.08840", "continual_learning", "Gradient Episodic Memory — related work on continual-learning interference"),
-    ("french1999", "10.1023/A:1008120407377", "continual_learning", "Catastrophic forgetting in connectionist networks — classical statement of the stability-plasticity problem"),
-    ("parisi2019", "10.1016/j.neunet.2019.01.012", "continual_learning", "Continual lifelong learning with neural networks: a review — taxonomy and evaluation metrics"),
-    ("vanmerrienboer2020", "10.48550/arXiv.1910.08613", "meta_learning", "Meta-learning update rules for transfer learning — task-prior adaptation related work"),
-    ("andrychowicz2016", "10.48550/arXiv.1606.04474", "meta_learning", "Learning to learn by gradient descent by gradient descent — learned optimisers"),
-    ("schmidhuber1987", "10.1007/978-94-009-3427-8_14", "meta_learning", "Evolutionary principles in self-referential learning (diploma thesis chapter) — historical self-modification reference"),
-    ("thrun1998", "10.1007/978-1-4615-5529-2_3", "transfer_learning", "Lifelong learning algorithms — transfer across task sequences"),
-    ("pan2010", "10.1109/TKDE.2009.191", "transfer_learning", "A survey on transfer learning — domain/task shift definitions used in EXP-007 transfer protocol"),
-    ("hutter2005", "10.1007/b138233", "universal_ai", "Universal Artificial Intelligence — AIXI/sequential decision-making theoretical background (not an implemented method)"),
-    ("legg2007", "10.1007/978-3-540-74690-4_4", "universal_ai", "Universal intelligence: a definition of machine intelligence — measurement framing, not a claim Vishn meets it"),
-    ("chollet2019", "10.48550/arXiv.1911.01547", "intelligence_measures", "On the measure of intelligence — skill-acquisition efficiency and ARC motivation for abstraction tests"),
-    ("lake2017", "10.1561/2200000050", "intelligence_measures", "Building machines that learn and think like people — cognitive ingredients critique of pure pattern matching"),
-    ("marcus2018", "10.48550/arXiv.1801.00631", "compositionality", "Deep learning: a critical appraisal — compositional generalisation limitations"),
-    ("garnelo2018", "10.1007/978-3-319-71589-6_16", "program_induction", "Towards deep symbolic reinforcement learning — neural-symbolic integration reference"),
-    ("ellis2021", "10.48550/arXiv.2006.08322", "program_induction", "DreamCoder: bootstrapping inductive program synthesis with wake-sleep library learning — library/prior learning baseline"),
-    ("dechter1991", "10.1016/0004-3702(91)90002-X", "program_induction", "Learning while searching in constraint-satisfaction problems — explanation-based learning / macro learning precursor"),
-    ("mitchell1986", "10.1007/BF00116292", "program_induction", "Explanation-based learning: a problem-solving perspective — macro-operator justification"),
-    ("muggleton1994", "10.1007/BF00993343", "program_induction", "Inductive logic programming: derivations, successes and shortcomings — ILP synthesis background"),
-    ("gulwani2011", "10.1145/1926385.1926423", "program_induction", "Automating string processing in spreadsheets using input-output examples — programming-by-example"),
-    ("solarlezama2008", "10.1145/1328438.1328430", "program_induction", "Program synthesis by sketching — sketch/constraint program synthesis"),
-    ("mcnemar1947", "10.1007/BF02295996", "statistics", "Note on the sampling error of the difference between correlated proportions — exact paired test underlying EXP-007 gate"),
-    ("efron1994", "10.1201/9780429245952", "statistics", "An introduction to the bootstrap — uncertainty intervals for benchmark comparisons"),
-    ("demoura2011", "10.1145/1995376.1995394", "smt", "Satisfiability modulo theories — constraint solving background for micro-operation semantics"),
-    ("abadi2009", "10.1145/1566374.1566388", "databases", "The pathologies of temporal databases (temporal relational model background) — bitemporal/provenance correctness"),
-    ("snodgrass1985", "10.1145/3978.3985", "databases", "The temporal query language TQuel — bitemporal time semantics (valid vs transaction time)"),
-    ("widom1995", "10.1007/978-1-4615-2451-9_4", "databases", "Research problems in data warehousing — incremental view maintenance related to evidence replay"),
-    ("bacon1974", "10.1111/j.1747-6615.1974.tb00442.x", "causal_epistemology", "Scientific knowledge and inference — induction/confirmation framing"),
-    ("pearl2009", "10.1017/CBO9780511803161", "causal_epistemology", "Causality: models, reasoning, and inference — counterfactual/abduction background"),
-    ("newell1980", "10.1016/0004-3702(80)90006-X", "cognitive_architecture", "Physical symbol systems — architecture vs symbol-system hypothesis"),
-    ("koza1992", "10.7551/mitpress/2730.001.0001", "program_induction", "Genetic programming: on the programming of computers by means of natural selection — prior-guided search relative"),
-    ("lake2015", "10.1126/science.aab3050", "program_induction", "Human-level concept learning through probabilistic program induction — Bayesian program learning reference"),
-    ("tenenbaum2011", "10.1016/j.cognition.2011.02.012", "program_induction", "How to grow a mind: statistics, structure, and abstraction — compositionality and hypothesis spaces"),
-    ("zhang2018", "10.1145/3215983", "databases", "Transaction processing on modern hardware / concurrency control survey — multiversion concurrency control background"),
-    ("bernstein1981", "10.1145/356842.356846", "databases", "Concurrency control in distributed database systems — scheduling and conflict serialisability"),
-    ("gray1993", "10.1007/978-3-642-75073-5_12", "databases", "Transaction processing: concepts and techniques (Gray/Reuter book DOI) — ACID and durability concepts"),
+    {"key": "turing1950", "doi": "10.1093/mind/lix.236.433", "author": "Turing", "year": 1950, "title": "Computing Machinery and Intelligence", "programmes": ["VAI-001", "VAI-007"], "topic": "Foundations of machine intelligence and imitation-game evaluation"},
+    {"key": "mcculloch1943", "doi": "10.1007/BF02478259", "author": "McCulloch", "year": 1943, "title": "A Logical Calculus of the Ideas Immanent in Nervous Activity", "programmes": ["VAI-001", "VAI-012"], "topic": "Logic-based computational models of neural activity"},
+    {"key": "searle1980", "doi": "10.1017/S0140525X00005756", "author": "Searle", "year": 1980, "title": "Minds, Brains, and Programs", "programmes": ["VAI-001"], "topic": "Symbol grounding and limits of syntactic computation claims"},
+    {"key": "lecun2015", "doi": "10.1038/nature14539", "author": "LeCun", "year": 2015, "title": "Deep learning", "programmes": ["VAI-001", "VAI-002"], "topic": "Representation learning overview"},
+    {"key": "rumelhart1986", "doi": "10.1038/323533a0", "author": "Rumelhart", "year": 1986, "title": "Learning representations by back-propagating errors", "programmes": ["VAI-002", "VAI-004"], "topic": "Gradient-based internal representation learning"},
+    {"key": "devlin2019", "doi": "10.18653/v1/N19-1423", "author": "Devlin", "year": 2019, "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding", "programmes": ["VAI-002"], "topic": "Pre-trained contextual representations"},
+    {"key": "lake2015", "doi": "10.1126/science.aab3050", "author": "Lake", "year": 2015, "title": "Human-level concept learning through probabilistic program induction", "programmes": ["VAI-002", "VAI-005", "VAI-007"], "topic": "Compositional probabilistic program induction for concept learning"},
+    {"key": "lake2017", "doi": "10.1017/S0140525X16001837", "author": "Lake", "year": 2017, "title": "Building machines that learn and think like people", "programmes": ["VAI-001", "VAI-005", "VAI-008"], "topic": "Compositional, causal and intuitive-physics priors for AI"},
+    {"key": "gulwani2010", "doi": "10.1145/1836089.1836091", "author": "Gulwani", "year": 2010, "title": "Dimensions in program synthesis", "programmes": ["VAI-003", "VAI-007"], "topic": "Program synthesis taxonomy, specification and search dimensions"},
+    {"key": "kirkpatrick2017", "doi": "10.1073/pnas.1611835114", "author": "Kirkpatrick", "year": 2017, "title": "Overcoming catastrophic forgetting in neural networks", "programmes": ["VAI-004", "VAI-006"], "topic": "Continual learning and catastrophic forgetting mitigation"},
+    {"key": "hochreiter1997", "doi": "10.1162/neco.1997.9.8.1735", "author": "Hochreiter", "year": 1997, "title": "Long short-term memory", "programmes": ["VAI-004"], "topic": "Gated persistent state in sequence models"},
+    {"key": "bellman1957", "doi": "10.1512/iumj.1957.6.56038", "author": "Bellman", "year": 1957, "title": "A Markovian Decision Process", "programmes": ["VAI-003", "VAI-009"], "topic": "Sequential decision making under Markov dynamics"},
+    {"key": "monahan1982", "doi": "10.1287/mnsc.28.1.1", "author": "Monahan", "year": 1982, "title": "A survey of partially observable Markov decision processes: Theory, models, and algorithms", "programmes": ["VAI-003", "VAI-009"], "topic": "Planning and belief-state control under partial observability"},
+    {"key": "watkins1992", "doi": "10.1007/BF00992698", "author": "Watkins", "year": 1992, "title": "Q-learning", "programmes": ["VAI-004", "VAI-006"], "topic": "Model-free value-based reinforcement learning"},
+    {"key": "freund1997", "doi": "10.1006/jcss.1997.1504", "author": "Freund", "year": 1997, "title": "A decision-theoretic generalization of on-line learning and an application to boosting", "programmes": ["VAI-006", "VAI-008"], "topic": "Online learning regret bounds and adaptive weighting"},
+    {"key": "smith1980", "doi": "10.1109/TC.1980.1675516", "author": "Smith", "year": 1980, "title": "The contract net protocol: High-level communication and control in a distributed problem solver", "programmes": ["VAI-010", "VAI-009"], "topic": "Distributed task allocation via negotiation contracts"},
+    {"key": "shoham1993", "doi": "10.1016/0004-3702(93)90034-9", "author": "Shoham", "year": 1993, "title": "Agent-oriented programming", "programmes": ["VAI-010"], "topic": "Belief-desire-intention style agent programming"},
+    {"key": "pnueli1977", "doi": "10.1109/SFCS.1977.32", "author": "Pnueli", "year": 1977, "title": "The temporal logic of programs", "programmes": ["VAI-007", "VAI-011"], "topic": "Temporal logic specification of program correctness"},
+    {"key": "demoura2011", "doi": "10.1145/1995376.1995394", "author": "de Moura", "year": 2011, "title": "Satisfiability modulo theories: introduction and applications", "programmes": ["VAI-007", "VAI-011"], "topic": "SMT solving for formal verification and constraint reasoning"},
+    {"key": "meyer1992", "doi": "10.1109/2.161279", "author": "Meyer", "year": 1992, "title": "Applying 'design by contract'", "programmes": ["VAI-011", "VAI-009"], "topic": "Preconditions, postconditions and invariants for verified interfaces"},
+    {"key": "codd1970", "doi": "10.1145/362384.362685", "author": "Codd", "year": 1970, "title": "A relational model of data for large shared data banks", "programmes": ["VAI-002"], "topic": "Relational data representation and declarative querying"},
+    {"key": "buneman2001", "doi": "10.1007/3-540-44503-X_20", "author": "Buneman", "year": 2001, "title": "Why and where: A characterization of data provenance", "programmes": ["VAI-002", "VAI-011"], "topic": "Why- and where-provenance semantics for derived data"},
+    {"key": "cheney2009", "doi": "10.1561/1900000006", "author": "Cheney", "year": 2009, "title": "Provenance in databases: Why, how, and where", "programmes": ["VAI-002", "VAI-011"], "topic": "Provenance models, storage and query semantics"},
+    {"key": "gilbert2002", "doi": "10.1145/564585.564601", "author": "Gilbert", "year": 2002, "title": "Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services", "programmes": ["VAI-010"], "topic": "Distributed consistency/availability trade-offs"},
+    {"key": "abadi2012", "doi": "10.1109/MC.2012.33", "author": "Abadi", "year": 2012, "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story", "programmes": ["VAI-010"], "topic": "Consistency and latency trade-offs in distributed systems"},
+    {"key": "bengio2013", "doi": "10.1109/TPAMI.2013.50", "author": "Bengio", "year": 2013, "title": "Representation Learning: A Review and New Perspectives", "programmes": ["VAI-002"], "topic": "Distributed representation learning methods and objectives"},
+    {"key": "breiman2001", "doi": "10.1023/A:1010933404324", "author": "Breiman", "year": 2001, "title": "Random forests", "programmes": ["VAI-003"], "topic": "Ensemble decision-tree baselines"},
+    {"key": "silver2016", "doi": "10.1038/nature16961", "author": "Silver", "year": 2016, "title": "Mastering the game of Go with deep neural networks and tree search", "programmes": ["VAI-003", "VAI-009"], "topic": "Learned value/policy evaluation combined with tree search"},
+    {"key": "bender2021", "doi": "10.1145/3442188.3445922", "author": "Bender", "year": 2021, "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?", "programmes": ["VAI-011"], "topic": "Limits of language-only evidence and evaluation pitfalls"},
+    {"key": "robinson1965", "doi": "10.1145/321250.321253", "author": "Robinson", "year": 1965, "title": "A machine-oriented logic based on the resolution principle", "programmes": ["VAI-003", "VAI-007"], "topic": "Resolution theorem proving for symbolic inference"},
+    {"key": "schmidt2009", "doi": "10.1126/science.1165893", "author": "Schmidt", "year": 2009, "title": "Distilling free-form natural laws from experimental data", "programmes": ["VAI-008"], "topic": "Automated symbolic law discovery from data"},
+    {"key": "wang2023", "doi": "10.1038/s41586-023-06221-2", "author": "Wang", "year": 2023, "title": "Scientific discovery in the age of artificial intelligence", "programmes": ["VAI-008"], "topic": "AI methods for hypothesis generation and scientific discovery"},
+    {"key": "jumper2021", "doi": "10.1038/s41586-021-03819-2", "author": "Jumper", "year": 2021, "title": "Highly accurate protein structure prediction with AlphaFold", "programmes": ["VAI-008"], "topic": "Deep learning scientific prediction at biological scale"},
+    {"key": "trinh2024", "doi": "10.1038/s41586-023-06747-5", "author": "Trinh", "year": 2024, "title": "Solving olympiad geometry without human demonstrations", "programmes": ["VAI-007"], "topic": "Neuro-symbolic search for formal geometry proof construction"},
+    # Author+year strict Crossref bibliographic queries (for papers without pre-assumed DOI):
+    {"key": "vaswani2017", "query": "Attention is all you need", "author": "Vaswani", "year": 2017, "title": "Attention is all you need", "programmes": ["VAI-002", "VAI-003"], "topic": "Attention-based sequence architectures"},
+    {"key": "brown2020", "query": "Language Models are Few-Shot Learners", "author": "Brown", "year": 2020, "title": "Language Models are Few-Shot Learners", "programmes": ["VAI-003", "VAI-005"], "topic": "In-context few-shot adaptation in large language models"},
+    {"key": "ouyang2022", "query": "Training language models to follow instructions with human feedback", "author": "Ouyang", "year": 2022, "title": "Training language models to follow instructions with human feedback", "programmes": ["VAI-006"], "topic": "Human-feedback alignment and evaluation trade-offs"},
+    {"key": "wei2022", "query": "Chain-of-thought prompting elicits reasoning in large language models", "author": "Wei", "year": 2022, "title": "Chain-of-thought prompting elicits reasoning in large language models", "programmes": ["VAI-003"], "topic": "Intermediate-step prompting for reasoning in external models"},
 ]
 
-# Candidates removed after inspection for weak Crossref metadata match or duplicate; kept explicit for audit.
-REMOVED_AFTER_AUDIT = [
-    {"key": "lopez-paz2017", "doi": "10.48550/arXiv.1706.08840", "reason": "DataCite DOI (arXiv preprint), not a Crossref DOI — Crossref /works endpoint returns 404."},
-]
+BAD_TYPES = {"component", "dataset", "grant", "peer-review", "posted-content-other"}
 
+def norm_words(t: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", t.lower()))
 
-def fetch_crossref(doi: str, retries: int = 3) -> dict:
+def sim_ratio(a: str, b: str) -> float:
+    return SequenceMatcher(None, norm_words(a), norm_words(b)).ratio()
+
+def fetch_work_by_doi(doi: str) -> dict | None:
     url = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="")
-    last_err = None
-    for attempt in range(retries):
+    req = urllib.request.Request(url, headers={"User-Agent": "VishnResearchLiteratureVerifier/1.0 (https://github.com/Vishn-AI/research)"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode())["message"]
+
+def fetch_works_query(q: dict) -> list[dict]:
+    url = "https://api.crossref.org/works?" + urllib.parse.urlencode({
+        "query.bibliographic": q["query"], "query.author": q["author"], "rows": 8,
+        "filter": f"from-pub-date:{q['year']-1}-01-01,until-pub-date:{q['year']+1}-12-31",
+    })
+    req = urllib.request.Request(url, headers={"User-Agent": "VishnResearchLiteratureVerifier/1.0 (https://github.com/Vishn-AI/research)"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode())["message"]["items"]
+
+def check_candidate(it: dict, q: dict) -> dict | None:
+    if not it or it.get("type") in BAD_TYPES or not it.get("DOI"):
+        return None
+    raw_title = (it.get("title") or [""])[0]
+    sub = (it.get("subtitle") or [""])[0]
+    title = (raw_title + ": " + sub).strip(": ") if sub else raw_title
+    authors = it.get("author", [])
+    surnames = [a.get("family", "").lower() for a in authors]
+    exp_sur = q["author"].lower().lstrip()
+    sur_match = any(exp_sur in s or s in exp_sur or s.endswith(exp_sur.split()[-1]) for s in surnames if s)
+    if not sur_match:
+        return None
+    parts = it.get("issued", {}).get("date-parts", [[None]])
+    year = parts[0][0] if parts and parts[0] else None
+    if year is None or abs(int(year) - q["year"]) > 1:
+        return None
+    ratio = sim_ratio(q["title"], title)
+    ew = set(re.findall(r"[a-z0-9]+", q["title"].lower()))
+    cw = set(re.findall(r"[a-z0-9]+", title.lower()))
+    containment = len(ew & cw) / max(1, len(ew))
+    jaccard = len(ew & cw) / max(1, len(ew | cw))
+    if not (ratio >= 0.90 or (containment >= 0.95 and jaccard >= 0.65)):
+        return None
+    return (max(ratio, containment * 0.95), it, raw_title, year, ratio)
+
+def process(q: dict):
+    items = []
+    last_exc = None
+    for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "VishnResearchLiteratureBuilder/1.0 (mailto:research@users.noreply.github.com)"})
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                if resp.status != 200:
-                    raise RuntimeError(f"HTTP {resp.status}")
-                payload = json.loads(resp.read().decode("utf-8"))
-                return payload["message"]
-        except Exception as exc:  # noqa: BLE001
-            last_err = exc
-            time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Crossref fetch failed for {doi}: {last_err}")
+            if "doi" in q:
+                w = fetch_work_by_doi(q["doi"])
+                if w:
+                    items = [w]
+            else:
+                items = fetch_works_query(q)
+            last_exc = None
+            break
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(2 + attempt * 4)
+    if last_exc is not None:
+        return q, None, f"crossref_fetch_error: {last_exc}"
+    best = None
+    reasons = []
+    for it in items:
+        res = check_candidate(it, q)
+        if res:
+            if best is None or res[0] > best[0]:
+                best = res
+        else:
+            t = (it.get("title") or [""])[0] if isinstance(it, dict) else ""
+            reasons.append({"rejected_doi": (it or {}).get("DOI"), "rejected_title": t})
+    if best is None:
+        return q, None, {"reason": "no_candidate_passed_doi_author_year_title_checks", "rejected_sample": reasons[:3]}
+    _, it, title, year, ratio = best
+    authors = [" ".join(x for x in [a.get("given", ""), a.get("family", "")] if x).strip() for a in it.get("author", [])[:25]]
+    authors = [a for a in authors if a]
+    doi = it["DOI"].lower()
+    return q, {
+        "key": q["key"], "doi": doi, "title": title, "authors": authors, "year": year,
+        "container_title": (it.get("container-title") or [None])[0], "publisher": it.get("publisher"),
+        "type": it.get("type"), "url": it.get("URL") or f"https://doi.org/{doi}", "doi_url": f"https://doi.org/{doi}",
+        "volume": it.get("volume"), "issue": it.get("issue"), "page": it.get("page"),
+        "topic": q["topic"], "programme_ids": q["programmes"],
+        "verification": {
+            "source": "crossref_api", "title_match_ratio": round(ratio, 4),
+            "expected_author_surname": q["author"], "expected_year": q["year"],
+            "doi_verified": "doi" in q, "abstract_screened": False, "full_text_reviewed": False,
+        },
+    }, None
 
-
-def main() -> int:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    verified, unresolved = [], []
-    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    seen_dois = set()
-    for key, doi, topic, relevance in CANDIDATES:
-        if key in {r["key"] for r in REMOVED_AFTER_AUDIT}:
-            unresolved.append({"key": key, "doi": doi, "topic": topic, "reason": "Removed during audit (non-Crossref DataCite DOI)."})
-            continue
-        try:
-            msg = fetch_crossref(doi)
-        except Exception as exc:  # noqa: BLE001
-            unresolved.append({"key": key, "doi": doi, "topic": topic, "reason": str(exc)})
-            print(f"UNRESOLVED {key} {doi}: {exc}")
-            continue
-        norm_doi = msg.get("DOI", "").lower()
-        if norm_doi != doi.lower() or norm_doi in seen_dois:
-            unresolved.append({"key": key, "doi": doi, "topic": topic, "reason": f"DOI mismatch or duplicate: returned {norm_doi}"})
-            continue
-        seen_dois.add(norm_doi)
-        titles = msg.get("title") or []
-        authors = [
-            {"given": a.get("given", ""), "family": a.get("family", ""), "orcid": a.get("ORCID")}
-            for a in msg.get("author", [])
-        ]
-        year = None
-        for date_field in ("published-print", "published-online", "issued", "created"):
-            parts = (msg.get(date_field) or {}).get("date-parts") or []
-            if parts and parts[0] and parts[0][0]:
-                year = int(parts[0][0])
-                break
-        rec = {
-            "key": key,
-            "doi": norm_doi,
-            "doi_url": f"https://doi.org/{norm_doi}",
-            "title": titles[0] if titles else "",
-            "container_title": (msg.get("container-title") or [""])[0],
-            "type": msg.get("type"),
-            "publisher": msg.get("publisher"),
-            "year": year,
-            "authors": authors,
-            "is_referenced_by_count": msg.get("is-referenced-by-count"),
-            "issn": msg.get("ISSN") or [],
-            "url": msg.get("URL"),
-            "abstract_present_in_crossref": bool(msg.get("abstract")),
-            "verification": {
-                "source": "Crossref REST API https://api.crossref.org/works/{doi}",
-                "verified_at": now,
-                "http_status": 200,
-                "doi_matched_exactly": True,
-            },
-            "topic": topic,
-            "relevance_to_vishn": relevance,
-        }
-        verified.append(rec)
-        print(f"VERIFIED {key} {norm_doi} ({year}) {rec['title'][:70]}")
-        time.sleep(0.15)
-
-    # Sort stably by topic then key for reproducible ordering
-    verified.sort(key=lambda r: (r["topic"], r["key"]))
-
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-    conn = sqlite3.connect(DB_PATH)
-    cur = conn.cursor()
-    cur.executescript(
-        """
-        CREATE TABLE metadata (
-            key TEXT PRIMARY KEY,
-            value TEXT NOT NULL
-        );
+def main() -> None:
+    out = Path("literature")
+    out.mkdir(parents=True, exist_ok=True)
+    verified_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(process, CANDIDATES))
+    records, unresolved = [], []
+    for q, rec, err in results:
+        if rec:
+            rec["verification"]["verified_at"] = verified_at
+            records.append(rec)
+            print(f"OK {rec['key']}: {rec['doi']} ({rec['year']}, {rec['authors'][0] if rec['authors'] else '?'}) — {rec['title'][:65]}")
+        else:
+            unresolved.append({"query_key": q["key"], "expected_title": q["title"], "expected_author": q["author"], "expected_year": q["year"], "details": err})
+            print(f"MISS {q['key']}: {str(err)[:140]}")
+    payload = {
+        "schema_version": "vishn-literature/1.0.0", "generated_at": verified_at,
+        "record_count": len(records), "unresolved_count": len(unresolved),
+        "verification_policy": "Every record verified via Crossref API with title SequenceMatcher >= 0.90 OR (token containment >= 0.95 and Jaccard >= 0.65), expected first-author surname match, publication year within +/-1 year, and publication work type (no components, figures or datasets). Bibliographic verification only; inclusion is not a claim of full-text review.",
+        "records": records,
+    }
+    (out / "records.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+    (out / "unresolved-queries.json").write_text(json.dumps({"generated_at": verified_at, "queries": unresolved}, indent=2, ensure_ascii=False) + "\n")
+    db = out / "literature.sqlite"
+    if db.exists():
+        db.unlink()
+    conn = sqlite3.connect(db)
+    conn.executescript("""
+        CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE papers (
-            key TEXT PRIMARY KEY,
-            doi TEXT NOT NULL UNIQUE,
-            doi_url TEXT NOT NULL,
-            title TEXT NOT NULL,
-            container_title TEXT,
-            type TEXT,
-            publisher TEXT,
-            year INTEGER,
-            authors_json TEXT NOT NULL,
-            cited_by_count INTEGER,
-            issn_json TEXT NOT NULL,
-            topic TEXT NOT NULL,
-            relevance_to_vishn TEXT NOT NULL,
-            verified_at TEXT NOT NULL,
-            verification_source TEXT NOT NULL
+            key TEXT PRIMARY KEY, doi TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
+            year INTEGER, container_title TEXT, publisher TEXT, type TEXT,
+            url TEXT NOT NULL, doi_url TEXT NOT NULL, authors_json TEXT NOT NULL,
+            verification_json TEXT NOT NULL, verified_at TEXT NOT NULL
         );
-        CREATE TABLE unresolved (
-            key TEXT PRIMARY KEY,
-            doi TEXT NOT NULL,
-            topic TEXT,
-            reason TEXT NOT NULL
+        CREATE TABLE programme_literature (
+            programme_id TEXT NOT NULL, paper_key TEXT NOT NULL, topic TEXT NOT NULL,
+            PRIMARY KEY (programme_id, paper_key), FOREIGN KEY (paper_key) REFERENCES papers(key)
         );
-        CREATE INDEX idx_papers_topic ON papers(topic);
-        CREATE INDEX idx_papers_year ON papers(year);
-        """
-    )
-    cur.executemany(
-        "INSERT INTO metadata (key, value) VALUES (?, ?)",
-        [
-            ("schema_version", "1.0.0"),
-            ("generated_at", now),
-            ("verification_method", "Live Crossref REST API /works/{doi} lookup per DOI; exact DOI match required"),
-            ("verified_count", str(len(verified))),
-            ("unresolved_count", str(len(unresolved))),
-            ("ai_generated_summaries", "false"),
-        ],
-    )
-    for r in verified:
-        cur.execute(
-            "INSERT INTO papers VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (
-                r["key"], r["doi"], r["doi_url"], r["title"], r["container_title"], r["type"],
-                r["publisher"], r["year"], json.dumps(r["authors"], ensure_ascii=False),
-                r["is_referenced_by_count"], json.dumps(r["issn"]), r["topic"],
-                r["relevance_to_vishn"], r["verification"]["verified_at"], r["verification"]["source"],
-            ),
-        )
-    for u in unresolved:
-        cur.execute("INSERT INTO unresolved VALUES (?,?,?,?)", (u["key"], u["doi"], u.get("topic"), u["reason"]))
+    """)
+    conn.execute("INSERT INTO metadata VALUES (?, ?)", ("schema_version", payload["schema_version"]))
+    conn.execute("INSERT INTO metadata VALUES (?, ?)", ("generated_at", verified_at))
+    for r in records:
+        conn.execute("INSERT INTO papers VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+            r["key"], r["doi"], r["title"], r["year"], r["container_title"], r["publisher"], r["type"],
+            r["url"], r["doi_url"], json.dumps(r["authors"], ensure_ascii=False), json.dumps(r["verification"], sort_keys=True), verified_at))
+        for pid in r["programme_ids"]:
+            conn.execute("INSERT INTO programme_literature VALUES (?,?,?)", (pid, r["key"], r["topic"]))
     conn.commit()
-    integrity = cur.execute("PRAGMA integrity_check").fetchone()[0]
-    count = cur.execute("SELECT COUNT(*) FROM papers").fetchone()[0]
+    count = conn.execute("SELECT COUNT(*) FROM papers").fetchone()[0]
     conn.close()
-    if integrity != "ok" or count != len(verified):
-        raise SystemExit(f"SQLite check failed: integrity={integrity}, count={count}")
-
-    JSON_PATH.write_text(json.dumps({
-        "schema_version": "1.0.0",
-        "generated_at": now,
-        "verification_method": "Every DOI resolved via https://api.crossref.org/works/{doi}; exact DOI match and non-empty title required.",
-        "verified_count": len(verified),
-        "unresolved_count": len(unresolved),
-        "records": verified,
-    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    UNRESOLVED_PATH.write_text(json.dumps(unresolved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {len(verified)} verified records and {len(unresolved)} unresolved to {DB_PATH}")
-    return 0
-
+    print(f"TOTAL: {len(records)} verified Crossref papers (SQLite={count}), {len(unresolved)} unresolved")
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

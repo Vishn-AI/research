@@ -1,0 +1,1286 @@
+{
+  "schema_version": "vishn-literature/1.0.0",
+  "generated_at": "2026-12-24T10:12:01Z",
+  "record_count": 36,
+  "unresolved_count": 2,
+  "verification_policy": "Every record verified via Crossref API with title SequenceMatcher >= 0.90 OR (token containment >= 0.95 and Jaccard >= 0.65), expected first-author surname match, publication year within +/-1 year, and publication work type (no components, figures or datasets). Bibliographic verification only; inclusion is not a claim of full-text review.",
+  "records": [
+    {
+      "key": "turing1950",
+      "doi": "10.1093/mind/lix.236.433",
+      "title": "I.—COMPUTING MACHINERY AND INTELLIGENCE",
+      "authors": [
+        "A. M. TURING"
+      ],
+      "year": 1950,
+      "container_title": "Mind",
+      "publisher": "Oxford University Press (OUP)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1093/mind/lix.236.433",
+      "doi_url": "https://doi.org/10.1093/mind/lix.236.433",
+      "volume": "LIX",
+      "issue": "236",
+      "page": "433-460",
+      "topic": "Foundations of machine intelligence and imitation-game evaluation",
+      "programme_ids": [
+        "VAI-001",
+        "VAI-007"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 0.973,
+        "expected_author_surname": "Turing",
+        "expected_year": 1950,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "mcculloch1943",
+      "doi": "10.1007/bf02478259",
+      "title": "A logical calculus of the ideas immanent in nervous activity",
+      "authors": [
+        "Warren S. McCulloch",
+        "Walter Pitts"
+      ],
+      "year": 1943,
+      "container_title": "The bulletin of mathematical biophysics",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1007/bf02478259",
+      "doi_url": "https://doi.org/10.1007/bf02478259",
+      "volume": "5",
+      "issue": "4",
+      "page": "115-133",
+      "topic": "Logic-based computational models of neural activity",
+      "programme_ids": [
+        "VAI-001",
+        "VAI-012"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "McCulloch",
+        "expected_year": 1943,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "searle1980",
+      "doi": "10.1017/s0140525x00005756",
+      "title": "Minds, brains, and programs",
+      "authors": [
+        "John R. Searle"
+      ],
+      "year": 1980,
+      "container_title": "Behavioral and Brain Sciences",
+      "publisher": "Cambridge University Press (CUP)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1017/s0140525x00005756",
+      "doi_url": "https://doi.org/10.1017/s0140525x00005756",
+      "volume": "3",
+      "issue": "3",
+      "page": "417-424",
+      "topic": "Symbol grounding and limits of syntactic computation claims",
+      "programme_ids": [
+        "VAI-001"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Searle",
+        "expected_year": 1980,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "lecun2015",
+      "doi": "10.1038/nature14539",
+      "title": "Deep learning",
+      "authors": [
+        "Yann LeCun",
+        "Yoshua Bengio",
+        "Geoffrey Hinton"
+      ],
+      "year": 2015,
+      "container_title": "Nature",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/nature14539",
+      "doi_url": "https://doi.org/10.1038/nature14539",
+      "volume": "521",
+      "issue": "7553",
+      "page": "436-444",
+      "topic": "Representation learning overview",
+      "programme_ids": [
+        "VAI-001",
+        "VAI-002"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "LeCun",
+        "expected_year": 2015,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "rumelhart1986",
+      "doi": "10.1038/323533a0",
+      "title": "Learning representations by back-propagating errors",
+      "authors": [
+        "David E. Rumelhart",
+        "Geoffrey E. Hinton",
+        "Ronald J. Williams"
+      ],
+      "year": 1986,
+      "container_title": "Nature",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/323533a0",
+      "doi_url": "https://doi.org/10.1038/323533a0",
+      "volume": "323",
+      "issue": "6088",
+      "page": "533-536",
+      "topic": "Gradient-based internal representation learning",
+      "programme_ids": [
+        "VAI-002",
+        "VAI-004"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Rumelhart",
+        "expected_year": 1986,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "devlin2019",
+      "doi": "10.18653/v1/n19-1423",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "authors": [
+        "Jacob Devlin",
+        "Ming-Wei Chang",
+        "Kenton Lee",
+        "Kristina Toutanova"
+      ],
+      "year": 2019,
+      "container_title": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+      "publisher": "Association for Computational Linguistics",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/n19-1423",
+      "doi_url": "https://doi.org/10.18653/v1/n19-1423",
+      "volume": null,
+      "issue": null,
+      "page": "4171-4186",
+      "topic": "Pre-trained contextual representations",
+      "programme_ids": [
+        "VAI-002"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Devlin",
+        "expected_year": 2019,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "lake2015",
+      "doi": "10.1126/science.aab3050",
+      "title": "Human-level concept learning through probabilistic program induction",
+      "authors": [
+        "Brenden M. Lake",
+        "Ruslan Salakhutdinov",
+        "Joshua B. Tenenbaum"
+      ],
+      "year": 2015,
+      "container_title": "Science",
+      "publisher": "American Association for the Advancement of Science (AAAS)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1126/science.aab3050",
+      "doi_url": "https://doi.org/10.1126/science.aab3050",
+      "volume": "350",
+      "issue": "6266",
+      "page": "1332-1338",
+      "topic": "Compositional probabilistic program induction for concept learning",
+      "programme_ids": [
+        "VAI-002",
+        "VAI-005",
+        "VAI-007"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Lake",
+        "expected_year": 2015,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "lake2017",
+      "doi": "10.1017/s0140525x16001837",
+      "title": "Building machines that learn and think like people",
+      "authors": [
+        "Brenden M. Lake",
+        "Tomer D. Ullman",
+        "Joshua B. Tenenbaum",
+        "Samuel J. Gershman"
+      ],
+      "year": 2016,
+      "container_title": "Behavioral and Brain Sciences",
+      "publisher": "Cambridge University Press (CUP)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1017/s0140525x16001837",
+      "doi_url": "https://doi.org/10.1017/s0140525x16001837",
+      "volume": "40",
+      "issue": null,
+      "page": null,
+      "topic": "Compositional, causal and intuitive-physics priors for AI",
+      "programme_ids": [
+        "VAI-001",
+        "VAI-005",
+        "VAI-008"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Lake",
+        "expected_year": 2017,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "gulwani2010",
+      "doi": "10.1145/1836089.1836091",
+      "title": "Dimensions in program synthesis",
+      "authors": [
+        "Sumit Gulwani"
+      ],
+      "year": 2010,
+      "container_title": "Proceedings of the 12th international ACM SIGPLAN symposium on Principles and practice of declarative programming",
+      "publisher": "ACM",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/1836089.1836091",
+      "doi_url": "https://doi.org/10.1145/1836089.1836091",
+      "volume": null,
+      "issue": null,
+      "page": "13-24",
+      "topic": "Program synthesis taxonomy, specification and search dimensions",
+      "programme_ids": [
+        "VAI-003",
+        "VAI-007"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Gulwani",
+        "expected_year": 2010,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "kirkpatrick2017",
+      "doi": "10.1073/pnas.1611835114",
+      "title": "Overcoming catastrophic forgetting in neural networks",
+      "authors": [
+        "James Kirkpatrick",
+        "Razvan Pascanu",
+        "Neil Rabinowitz",
+        "Joel Veness",
+        "Guillaume Desjardins",
+        "Andrei A. Rusu",
+        "Kieran Milan",
+        "John Quan",
+        "Tiago Ramalho",
+        "Agnieszka Grabska-Barwinska",
+        "Demis Hassabis",
+        "Claudia Clopath",
+        "Dharshan Kumaran",
+        "Raia Hadsell"
+      ],
+      "year": 2017,
+      "container_title": "Proceedings of the National Academy of Sciences",
+      "publisher": "National Academy of Sciences",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1073/pnas.1611835114",
+      "doi_url": "https://doi.org/10.1073/pnas.1611835114",
+      "volume": "114",
+      "issue": "13",
+      "page": "3521-3526",
+      "topic": "Continual learning and catastrophic forgetting mitigation",
+      "programme_ids": [
+        "VAI-004",
+        "VAI-006"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Kirkpatrick",
+        "expected_year": 2017,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "hochreiter1997",
+      "doi": "10.1162/neco.1997.9.8.1735",
+      "title": "Long Short-Term Memory",
+      "authors": [
+        "Sepp Hochreiter",
+        "Jürgen Schmidhuber"
+      ],
+      "year": 1997,
+      "container_title": "Neural Computation",
+      "publisher": "MIT Press",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+      "doi_url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+      "volume": "9",
+      "issue": "8",
+      "page": "1735-1780",
+      "topic": "Gated persistent state in sequence models",
+      "programme_ids": [
+        "VAI-004"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Hochreiter",
+        "expected_year": 1997,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "bellman1957",
+      "doi": "10.1512/iumj.1957.6.56038",
+      "title": "A Markovian Decision Process",
+      "authors": [
+        "Richard Bellman"
+      ],
+      "year": 1957,
+      "container_title": "Indiana University Mathematics Journal",
+      "publisher": "Indiana University Mathematics Journal",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1512/iumj.1957.6.56038",
+      "doi_url": "https://doi.org/10.1512/iumj.1957.6.56038",
+      "volume": "6",
+      "issue": "4",
+      "page": "679-684",
+      "topic": "Sequential decision making under Markov dynamics",
+      "programme_ids": [
+        "VAI-003",
+        "VAI-009"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Bellman",
+        "expected_year": 1957,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "monahan1982",
+      "doi": "10.1287/mnsc.28.1.1",
+      "title": "State of the Art—A Survey of Partially Observable Markov Decision Processes: Theory, Models, and Algorithms",
+      "authors": [
+        "George E. Monahan"
+      ],
+      "year": 1982,
+      "container_title": "Management Science",
+      "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1287/mnsc.28.1.1",
+      "doi_url": "https://doi.org/10.1287/mnsc.28.1.1",
+      "volume": "28",
+      "issue": "1",
+      "page": "1-16",
+      "topic": "Planning and belief-state control under partial observability",
+      "programme_ids": [
+        "VAI-003",
+        "VAI-009"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 0.911,
+        "expected_author_surname": "Monahan",
+        "expected_year": 1982,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "watkins1992",
+      "doi": "10.1007/bf00992698",
+      "title": "Q-learning",
+      "authors": [
+        "Christopher J. C. H. Watkins",
+        "Peter Dayan"
+      ],
+      "year": 1992,
+      "container_title": "Machine Learning",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1007/bf00992698",
+      "doi_url": "https://doi.org/10.1007/bf00992698",
+      "volume": "8",
+      "issue": "3-4",
+      "page": "279-292",
+      "topic": "Model-free value-based reinforcement learning",
+      "programme_ids": [
+        "VAI-004",
+        "VAI-006"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Watkins",
+        "expected_year": 1992,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "freund1997",
+      "doi": "10.1006/jcss.1997.1504",
+      "title": "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting",
+      "authors": [
+        "Yoav Freund",
+        "Robert E Schapire"
+      ],
+      "year": 1997,
+      "container_title": "Journal of Computer and System Sciences",
+      "publisher": "Elsevier BV",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1006/jcss.1997.1504",
+      "doi_url": "https://doi.org/10.1006/jcss.1997.1504",
+      "volume": "55",
+      "issue": "1",
+      "page": "119-139",
+      "topic": "Online learning regret bounds and adaptive weighting",
+      "programme_ids": [
+        "VAI-006",
+        "VAI-008"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Freund",
+        "expected_year": 1997,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "smith1980",
+      "doi": "10.1109/tc.1980.1675516",
+      "title": "The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver",
+      "authors": [
+        "Smith"
+      ],
+      "year": 1980,
+      "container_title": "IEEE Transactions on Computers",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/tc.1980.1675516",
+      "doi_url": "https://doi.org/10.1109/tc.1980.1675516",
+      "volume": "C-29",
+      "issue": "12",
+      "page": "1104-1113",
+      "topic": "Distributed task allocation via negotiation contracts",
+      "programme_ids": [
+        "VAI-010",
+        "VAI-009"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Smith",
+        "expected_year": 1980,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "shoham1993",
+      "doi": "10.1016/0004-3702(93)90034-9",
+      "title": "Agent-oriented programming",
+      "authors": [
+        "Yoav Shoham"
+      ],
+      "year": 1993,
+      "container_title": "Artificial Intelligence",
+      "publisher": "Elsevier BV",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/0004-3702(93)90034-9",
+      "doi_url": "https://doi.org/10.1016/0004-3702(93)90034-9",
+      "volume": "60",
+      "issue": "1",
+      "page": "51-92",
+      "topic": "Belief-desire-intention style agent programming",
+      "programme_ids": [
+        "VAI-010"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Shoham",
+        "expected_year": 1993,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "pnueli1977",
+      "doi": "10.1109/sfcs.1977.32",
+      "title": "The temporal logic of programs",
+      "authors": [
+        "Amir Pnueli"
+      ],
+      "year": 1977,
+      "container_title": "18th Annual Symposium on Foundations of Computer Science (sfcs 1977)",
+      "publisher": "IEEE",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/sfcs.1977.32",
+      "doi_url": "https://doi.org/10.1109/sfcs.1977.32",
+      "volume": null,
+      "issue": null,
+      "page": "46-57",
+      "topic": "Temporal logic specification of program correctness",
+      "programme_ids": [
+        "VAI-007",
+        "VAI-011"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Pnueli",
+        "expected_year": 1977,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "demoura2011",
+      "doi": "10.1145/1995376.1995394",
+      "title": "Satisfiability modulo theories",
+      "authors": [
+        "Leonardo De Moura",
+        "Nikolaj Bjørner"
+      ],
+      "year": 2011,
+      "container_title": "Communications of the ACM",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/1995376.1995394",
+      "doi_url": "https://doi.org/10.1145/1995376.1995394",
+      "volume": "54",
+      "issue": "9",
+      "page": "69-77",
+      "topic": "SMT solving for formal verification and constraint reasoning",
+      "programme_ids": [
+        "VAI-007",
+        "VAI-011"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "de Moura",
+        "expected_year": 2011,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "meyer1992",
+      "doi": "10.1109/2.161279",
+      "title": "Applying 'design by contract'",
+      "authors": [
+        "B. Meyer"
+      ],
+      "year": 1992,
+      "container_title": "Computer",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/2.161279",
+      "doi_url": "https://doi.org/10.1109/2.161279",
+      "volume": "25",
+      "issue": "10",
+      "page": "40-51",
+      "topic": "Preconditions, postconditions and invariants for verified interfaces",
+      "programme_ids": [
+        "VAI-011",
+        "VAI-009"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Meyer",
+        "expected_year": 1992,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "codd1970",
+      "doi": "10.1145/362384.362685",
+      "title": "A relational model of data for large shared data banks",
+      "authors": [
+        "E. F. Codd"
+      ],
+      "year": 1970,
+      "container_title": "Communications of the ACM",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/362384.362685",
+      "doi_url": "https://doi.org/10.1145/362384.362685",
+      "volume": "13",
+      "issue": "6",
+      "page": "377-387",
+      "topic": "Relational data representation and declarative querying",
+      "programme_ids": [
+        "VAI-002"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Codd",
+        "expected_year": 1970,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "buneman2001",
+      "doi": "10.1007/3-540-44503-x_20",
+      "title": "Why and Where: A Characterization of Data Provenance",
+      "authors": [
+        "Peter Buneman",
+        "Sanjeev Khanna",
+        "Tan Wang-Chiew"
+      ],
+      "year": 2001,
+      "container_title": "Lecture Notes in Computer Science",
+      "publisher": "Springer Berlin Heidelberg",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1007/3-540-44503-x_20",
+      "doi_url": "https://doi.org/10.1007/3-540-44503-x_20",
+      "volume": null,
+      "issue": null,
+      "page": "316-330",
+      "topic": "Why- and where-provenance semantics for derived data",
+      "programme_ids": [
+        "VAI-002",
+        "VAI-011"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Buneman",
+        "expected_year": 2001,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "cheney2009",
+      "doi": "10.1561/1900000006",
+      "title": "Provenance in Databases: Why, How, and Where",
+      "authors": [
+        "James Cheney",
+        "Laura Chiticariu",
+        "Wang-Chiew Tan"
+      ],
+      "year": 2009,
+      "container_title": "Foundations and Trends in Databases",
+      "publisher": "Emerald",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1561/1900000006",
+      "doi_url": "https://doi.org/10.1561/1900000006",
+      "volume": "1",
+      "issue": "4",
+      "page": "379-474",
+      "topic": "Provenance models, storage and query semantics",
+      "programme_ids": [
+        "VAI-002",
+        "VAI-011"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Cheney",
+        "expected_year": 2009,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "gilbert2002",
+      "doi": "10.1145/564585.564601",
+      "title": "Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services",
+      "authors": [
+        "Seth Gilbert",
+        "Nancy Lynch"
+      ],
+      "year": 2002,
+      "container_title": "ACM SIGACT News",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/564585.564601",
+      "doi_url": "https://doi.org/10.1145/564585.564601",
+      "volume": "33",
+      "issue": "2",
+      "page": "51-59",
+      "topic": "Distributed consistency/availability trade-offs",
+      "programme_ids": [
+        "VAI-010"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Gilbert",
+        "expected_year": 2002,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "abadi2012",
+      "doi": "10.1109/mc.2012.33",
+      "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+      "authors": [
+        "Daniel Abadi"
+      ],
+      "year": 2012,
+      "container_title": "Computer",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/mc.2012.33",
+      "doi_url": "https://doi.org/10.1109/mc.2012.33",
+      "volume": "45",
+      "issue": "2",
+      "page": "37-42",
+      "topic": "Consistency and latency trade-offs in distributed systems",
+      "programme_ids": [
+        "VAI-010"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Abadi",
+        "expected_year": 2012,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "bengio2013",
+      "doi": "10.1109/tpami.2013.50",
+      "title": "Representation Learning: A Review and New Perspectives",
+      "authors": [
+        "Y. Bengio",
+        "A. Courville",
+        "P. Vincent"
+      ],
+      "year": 2013,
+      "container_title": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/tpami.2013.50",
+      "doi_url": "https://doi.org/10.1109/tpami.2013.50",
+      "volume": "35",
+      "issue": "8",
+      "page": "1798-1828",
+      "topic": "Distributed representation learning methods and objectives",
+      "programme_ids": [
+        "VAI-002"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Bengio",
+        "expected_year": 2013,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "breiman2001",
+      "doi": "10.1023/a:1010933404324",
+      "title": "Random Forests",
+      "authors": [
+        "Leo Breiman"
+      ],
+      "year": 2001,
+      "container_title": "Machine Learning",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1023/a:1010933404324",
+      "doi_url": "https://doi.org/10.1023/a:1010933404324",
+      "volume": "45",
+      "issue": "1",
+      "page": "5-32",
+      "topic": "Ensemble decision-tree baselines",
+      "programme_ids": [
+        "VAI-003"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Breiman",
+        "expected_year": 2001,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "silver2016",
+      "doi": "10.1038/nature16961",
+      "title": "Mastering the game of Go with deep neural networks and tree search",
+      "authors": [
+        "David Silver",
+        "Aja Huang",
+        "Chris J. Maddison",
+        "Arthur Guez",
+        "Laurent Sifre",
+        "George van den Driessche",
+        "Julian Schrittwieser",
+        "Ioannis Antonoglou",
+        "Veda Panneershelvam",
+        "Marc Lanctot",
+        "Sander Dieleman",
+        "Dominik Grewe",
+        "John Nham",
+        "Nal Kalchbrenner",
+        "Ilya Sutskever",
+        "Timothy Lillicrap",
+        "Madeleine Leach",
+        "Koray Kavukcuoglu",
+        "Thore Graepel",
+        "Demis Hassabis"
+      ],
+      "year": 2016,
+      "container_title": "Nature",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/nature16961",
+      "doi_url": "https://doi.org/10.1038/nature16961",
+      "volume": "529",
+      "issue": "7587",
+      "page": "484-489",
+      "topic": "Learned value/policy evaluation combined with tree search",
+      "programme_ids": [
+        "VAI-003",
+        "VAI-009"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Silver",
+        "expected_year": 2016,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "bender2021",
+      "doi": "10.1145/3442188.3445922",
+      "title": "On the Dangers of Stochastic Parrots",
+      "authors": [
+        "Emily M. Bender",
+        "Timnit Gebru",
+        "Angelina McMillan-Major",
+        "Shmargaret Shmitchell"
+      ],
+      "year": 2021,
+      "container_title": "Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency",
+      "publisher": "ACM",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/3442188.3445922",
+      "doi_url": "https://doi.org/10.1145/3442188.3445922",
+      "volume": null,
+      "issue": null,
+      "page": "610-623",
+      "topic": "Limits of language-only evidence and evaluation pitfalls",
+      "programme_ids": [
+        "VAI-011"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Bender",
+        "expected_year": 2021,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "robinson1965",
+      "doi": "10.1145/321250.321253",
+      "title": "A Machine-Oriented Logic Based on the Resolution Principle",
+      "authors": [
+        "J. A. Robinson"
+      ],
+      "year": 1965,
+      "container_title": "Journal of the ACM",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/321250.321253",
+      "doi_url": "https://doi.org/10.1145/321250.321253",
+      "volume": "12",
+      "issue": "1",
+      "page": "23-41",
+      "topic": "Resolution theorem proving for symbolic inference",
+      "programme_ids": [
+        "VAI-003",
+        "VAI-007"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Robinson",
+        "expected_year": 1965,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "schmidt2009",
+      "doi": "10.1126/science.1165893",
+      "title": "Distilling Free-Form Natural Laws from Experimental Data",
+      "authors": [
+        "Michael Schmidt",
+        "Hod Lipson"
+      ],
+      "year": 2009,
+      "container_title": "Science",
+      "publisher": "American Association for the Advancement of Science (AAAS)",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1126/science.1165893",
+      "doi_url": "https://doi.org/10.1126/science.1165893",
+      "volume": "324",
+      "issue": "5923",
+      "page": "81-85",
+      "topic": "Automated symbolic law discovery from data",
+      "programme_ids": [
+        "VAI-008"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Schmidt",
+        "expected_year": 2009,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "wang2023",
+      "doi": "10.1038/s41586-023-06221-2",
+      "title": "Scientific discovery in the age of artificial intelligence",
+      "authors": [
+        "Hanchen Wang",
+        "Tianfan Fu",
+        "Yuanqi Du",
+        "Wenhao Gao",
+        "Kexin Huang",
+        "Ziming Liu",
+        "Payal Chandak",
+        "Shengchao Liu",
+        "Peter Van Katwyk",
+        "Andreea Deac",
+        "Anima Anandkumar",
+        "Karianne Bergen",
+        "Carla P. Gomes",
+        "Shirley Ho",
+        "Pushmeet Kohli",
+        "Joan Lasenby",
+        "Jure Leskovec",
+        "Tie-Yan Liu",
+        "Arjun Manrai",
+        "Debora Marks",
+        "Bharath Ramsundar",
+        "Le Song",
+        "Jimeng Sun",
+        "Jian Tang",
+        "Petar Veličković"
+      ],
+      "year": 2023,
+      "container_title": "Nature",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41586-023-06221-2",
+      "doi_url": "https://doi.org/10.1038/s41586-023-06221-2",
+      "volume": "620",
+      "issue": "7972",
+      "page": "47-60",
+      "topic": "AI methods for hypothesis generation and scientific discovery",
+      "programme_ids": [
+        "VAI-008"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Wang",
+        "expected_year": 2023,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "jumper2021",
+      "doi": "10.1038/s41586-021-03819-2",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "authors": [
+        "John Jumper",
+        "Richard Evans",
+        "Alexander Pritzel",
+        "Tim Green",
+        "Michael Figurnov",
+        "Olaf Ronneberger",
+        "Kathryn Tunyasuvunakool",
+        "Russ Bates",
+        "Augustin Žídek",
+        "Anna Potapenko",
+        "Alex Bridgland",
+        "Clemens Meyer",
+        "Simon A. A. Kohl",
+        "Andrew J. Ballard",
+        "Andrew Cowie",
+        "Bernardino Romera-Paredes",
+        "Stanislav Nikolov",
+        "Rishub Jain",
+        "Jonas Adler",
+        "Trevor Back",
+        "Stig Petersen",
+        "David Reiman",
+        "Ellen Clancy",
+        "Michal Zielinski",
+        "Martin Steinegger"
+      ],
+      "year": 2021,
+      "container_title": "Nature",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "doi_url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "volume": "596",
+      "issue": "7873",
+      "page": "583-589",
+      "topic": "Deep learning scientific prediction at biological scale",
+      "programme_ids": [
+        "VAI-008"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Jumper",
+        "expected_year": 2021,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "trinh2024",
+      "doi": "10.1038/s41586-023-06747-5",
+      "title": "Solving olympiad geometry without human demonstrations",
+      "authors": [
+        "Trieu H. Trinh",
+        "Yuhuai Wu",
+        "Quoc V. Le",
+        "He He",
+        "Thang Luong"
+      ],
+      "year": 2024,
+      "container_title": "Nature",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41586-023-06747-5",
+      "doi_url": "https://doi.org/10.1038/s41586-023-06747-5",
+      "volume": "625",
+      "issue": "7995",
+      "page": "476-482",
+      "topic": "Neuro-symbolic search for formal geometry proof construction",
+      "programme_ids": [
+        "VAI-007"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Trinh",
+        "expected_year": 2024,
+        "doi_verified": true,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "ouyang2022",
+      "doi": "10.52202/068431-2011",
+      "title": "Training Language Models to Follow Instructions with Human Feedback",
+      "authors": [
+        "Long Ouyang",
+        "Jeffrey Wu",
+        "Xu Jiang",
+        "Diogo Almeida",
+        "Carroll Wainwright",
+        "Pamela Mishkin",
+        "Chong Zhang",
+        "Sandhini Agarwal",
+        "Katarina Slama",
+        "Alex Ray",
+        "John Schulman",
+        "Jacob Hilton",
+        "Fraser Kelton",
+        "Luke Miller",
+        "Maddie Simens",
+        "Amanda Askell",
+        "Peter Welinder",
+        "Paul Christiano",
+        "Jan Leike",
+        "Ryan Lowe"
+      ],
+      "year": 2022,
+      "container_title": "Advances in Neural Information Processing Systems 35",
+      "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.52202/068431-2011",
+      "doi_url": "https://doi.org/10.52202/068431-2011",
+      "volume": null,
+      "issue": null,
+      "page": "27730-27744",
+      "topic": "Human-feedback alignment and evaluation trade-offs",
+      "programme_ids": [
+        "VAI-006"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Ouyang",
+        "expected_year": 2022,
+        "doi_verified": false,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    },
+    {
+      "key": "wei2022",
+      "doi": "10.52202/068431-1800",
+      "title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "authors": [
+        "Jason Wei",
+        "Xuezhi Wang",
+        "Dale Schuurmans",
+        "Maarten Bosma",
+        "Brian Ichter",
+        "Fei Xia",
+        "Ed Chi",
+        "Quoc V Le",
+        "Denny Zhou"
+      ],
+      "year": 2022,
+      "container_title": "Advances in Neural Information Processing Systems 35",
+      "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.52202/068431-1800",
+      "doi_url": "https://doi.org/10.52202/068431-1800",
+      "volume": null,
+      "issue": null,
+      "page": "24824-24837",
+      "topic": "Intermediate-step prompting for reasoning in external models",
+      "programme_ids": [
+        "VAI-003"
+      ],
+      "verification": {
+        "source": "crossref_api",
+        "title_match_ratio": 1.0,
+        "expected_author_surname": "Wei",
+        "expected_year": 2022,
+        "doi_verified": false,
+        "abstract_screened": false,
+        "full_text_reviewed": false,
+        "verified_at": "2026-12-24T10:12:01Z"
+      }
+    }
+  ]
+}
