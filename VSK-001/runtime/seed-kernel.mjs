@@ -148,7 +148,7 @@ export function createSeedKernel(manifest, {
       const pending = state.tasks.some((task) => task.status === "pending");
       const failed = state.tasks.some((task) => task.status === "failed");
       const blocked = state.tasks.some((task) => task.status === "blocked");
-      state.status = pending || blocked ? "blocked" : failed ? "failed" : "complete";
+      state.status = state.tasks.length === 0 || pending || blocked ? "blocked" : failed ? "failed" : "complete";
       appendEvent(state, `kernel.${state.status}`, { cycles: state.cycles });
       return snapshot();
     }
