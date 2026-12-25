@@ -1,0 +1,27 @@
+{
+  "schema": "vsk/1",
+  "id": "vishn-seed-first-cycle",
+  "objective": "Improve one research capability with reproducible evidence",
+  "tasks": [
+    {
+      "id": "inspect-current-baseline",
+      "description": "Inspect the current benchmark and identify one measurable weakness",
+      "capability": "research.inspect_repository",
+      "verifyWith": "evidence.has_source_and_measure",
+      "input": { "scope": "benchmarks/frontier-eval" },
+      "dependsOn": [],
+      "priority": 10,
+      "maxAttempts": 2
+    },
+    {
+      "id": "propose-controlled-experiment",
+      "description": "Propose a falsifiable experiment for the identified weakness",
+      "capability": "research.propose_experiment",
+      "verifyWith": "evidence.contains_hypothesis_baseline_and_metric",
+      "input": { "required_sections": ["hypothesis", "baseline", "metric", "failure_condition"] },
+      "dependsOn": ["inspect-current-baseline"],
+      "priority": 8,
+      "maxAttempts": 2
+    }
+  ]
+}

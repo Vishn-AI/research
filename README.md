@@ -12,6 +12,12 @@ The programme is defined in [GENERAL-INTELLIGENCE-PROGRAMME.md](GENERAL-INTELLIG
 
 The first shared evaluation instrument is the dependency-free adapter runner in [benchmarks/frontier-eval](benchmarks/frontier-eval/README.md). It records raw outputs, failures, hashes and latency. It does not score answers or establish capability. Domain datasets, validated rubrics, blind review and independent replication remain necessary.
 
+## VSK-001 — Vishn Seed Kernel
+
+[VSK-001](VSK-001/README.md) is the first bounded autonomy kernel. It accepts an objective, schedules dependent tasks, accepts additional task proposals from a planner, invokes only registered capabilities, requires independent verification, records evidence and stops at explicit resource limits. It is an executable bootstrap prototype, not a self-modifying AGI. Its next gate is a sandboxed research-planner adapter and branch-only code-change workflow.
+
+Run its tests with `npm run seed:test`.
+
 ## CED-001 — Computational Existence and Dynamics
 
 The repository now includes [CED-001 v0.1](CED-001/README.md), an executable declarative formalism for typed entities, relations, state, guarded transformations and invariants. Its mathematical scope and semantics are specified in [FOUNDATIONS.md](CED-001/FOUNDATIONS.md), with a bounded Node.js reference interpreter, conformance tests, an executable example and the falsifiable [EXP-001 protocol](CED-001/experiments/EXP-001.md).
