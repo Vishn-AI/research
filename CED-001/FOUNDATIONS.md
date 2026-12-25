@@ -76,7 +76,8 @@ The v0.1 interpreter supports:
 - `exists`: a path is present;
 - `eq`: a path equals a JSON value;
 - `gte`: a numeric path is greater than or equal to a numeric value;
-- `lte`: a numeric path is less than or equal to a numeric value.
+- `lte`: a numeric path is less than or equal to a numeric value;
+- `implies`: a nested implication, true when its antecedent is false or its consequent is true.
 
 Unknown operators fail closed. Missing paths do not silently become zero, false or null.
 
