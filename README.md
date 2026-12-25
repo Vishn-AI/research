@@ -12,6 +12,14 @@ The programme is defined in [GENERAL-INTELLIGENCE-PROGRAMME.md](GENERAL-INTELLIG
 
 The first shared evaluation instrument is the dependency-free adapter runner in [benchmarks/frontier-eval](benchmarks/frontier-eval/README.md). It records raw outputs, failures, hashes and latency. It does not score answers or establish capability. Domain datasets, validated rubrics, blind review and independent replication remain necessary.
 
+## CED-001 — Computational Existence and Dynamics
+
+The repository now includes [CED-001 v0.1](CED-001/README.md), an executable declarative formalism for typed entities, relations, state, guarded transformations and invariants. Its mathematical scope and semantics are specified in [FOUNDATIONS.md](CED-001/FOUNDATIONS.md), with a bounded Node.js reference interpreter, conformance tests, an executable example and the falsifiable [EXP-001 protocol](CED-001/experiments/EXP-001.md).
+
+The first implementation is deliberately limited. It demonstrates a tested formal execution substrate; it does not establish physical higher-dimensional existence, computation without energy, autonomous self-improvement, AGI, or scientific novelty over prior formalisms. The next research task is to compare it against competent finite-state-machine and direct-code baselines.
+
+Run the CED tests with `npm test` and the example with `npm run ced:run`.
+
 ## Applied operational systems research
 
 Operational AI must be evaluated as a closed-loop system, not as a language-model response. The system observes a partially visible environment, updates state, selects an intervention or requests more information, executes through fallible tools, verifies the resulting state and handles uncertainty when the outcome cannot be established.
