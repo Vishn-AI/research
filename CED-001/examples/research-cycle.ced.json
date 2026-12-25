@@ -1,0 +1,46 @@
+{
+  "schema": "ced/1",
+  "id": "ced-research-cycle-example",
+  "entities": [
+    { "id": "substrate", "type": "computational_substrate" },
+    { "id": "candidate", "type": "capability_candidate" },
+    { "id": "evaluator", "type": "independent_evaluator" }
+  ],
+  "relations": [
+    { "from": "substrate", "label": "hosts", "to": "candidate" },
+    { "from": "evaluator", "label": "evaluates", "to": "candidate" }
+  ],
+  "initialState": {
+    "candidate": { "stage": "proposed", "testsPassed": 0, "integrated": false },
+    "audit": { "acceptedTransitions": 0 }
+  },
+  "transitions": [
+    {
+      "id": "run_validation",
+      "when": [{ "path": "candidate.stage", "op": "eq", "value": "proposed" }],
+      "effects": [
+        { "op": "set", "path": "candidate.stage", "value": "validated" },
+        { "op": "increment", "path": "candidate.testsPassed", "value": 1 },
+        { "op": "increment", "path": "audit.acceptedTransitions", "value": 1 }
+      ]
+    },
+    {
+      "id": "integrate_verified_candidate",
+      "when": [
+        { "path": "candidate.stage", "op": "eq", "value": "validated" },
+        { "path": "candidate.testsPassed", "op": "gte", "value": 1 }
+      ],
+      "effects": [
+        { "op": "set", "path": "candidate.integrated", "value": true },
+        { "op": "set", "path": "candidate.stage", "value": "integrated" },
+        { "op": "increment", "path": "audit.acceptedTransitions", "value": 1 }
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "integration_requires_validation",
+      "predicate": { "path": "candidate.stage", "op": "eq", "value": "validated" }
+    }
+  ]
+}
