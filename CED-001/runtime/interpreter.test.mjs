@@ -14,7 +14,10 @@ const base = () => ({
     { id: "verify", when: [{ path: "stage", op: "eq", value: "draft" }], effects: [
       { op: "set", path: "stage", value: "verified" }, { op: "increment", path: "checks", value: 1 }
     ] },
-    { id: "integrate", when: [{ path: "stage", op: "eq", value: "verified" }], effects: [
+    { id: "integrate", when: [
+      { path: "stage", op: "eq", value: "verified" },
+      { path: "integrated", op: "eq", value: false }
+    ], effects: [
       { op: "set", path: "integrated", value: true }
     ] }
   ],
