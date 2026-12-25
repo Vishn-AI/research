@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "exp-005-dve/**"
+      - "CED-001/**"
+      - "package.json"
       - ".github/workflows/exp-005-dve.yml"
   pull_request:
     branches: [main]

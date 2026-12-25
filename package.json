@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test exp-005-dve/simulator.test.mjs benchmarks/frontier-eval/runner.test.mjs benchmarks/frontier-eval/score.test.mjs",
+    "test": "node --test exp-005-dve/simulator.test.mjs benchmarks/frontier-eval/runner.test.mjs benchmarks/frontier-eval/score.test.mjs CED-001/runtime/interpreter.test.mjs",
     "simulate": "node exp-005-dve/simulator.mjs",
-    "eval:frontier": "node benchmarks/frontier-eval/runner.mjs",\n    "eval:score": "node benchmarks/frontier-eval/score.mjs"
+    "eval:frontier": "node benchmarks/frontier-eval/runner.mjs",
+    "eval:score": "node benchmarks/frontier-eval/score.mjs",
+    "ced:run": "node CED-001/runtime/interpreter.mjs CED-001/examples/research-cycle.ced.json"
   },
   "engines": {
     "node": ">=20"

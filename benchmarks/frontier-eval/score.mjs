@@ -5,7 +5,13 @@ import { pathToFileURL } from "node:url";
 const SPLITS = new Set(["development", "validation", "holdout"]);
 
 export function normalizeAnswer(value) {
-  return String(value ?? "").trim().replace(/\r\n/g, "\n").replace(/[ \t]+/g, " ").replace(/\n+/g, "\n");
+  return String(value ?? "")
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map(line => line.replace(/[ \t]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n+/g, "\n")
+    .trim();
 }
 
 function parseJsonl(text, label) {
