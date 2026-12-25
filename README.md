@@ -35,9 +35,9 @@ The applied programme connects five technical questions:
 | EXP-003 — Bitemporal authority | Executed semantic study | Six constructed histories; not a statistical estimate |
 | EXP-004 — Correlated evidence | Executed synthetic study | Known provenance; binary assertions |
 | EXP-005 — Evidence-aware operational control | G0 protocol draft | Not executed; no results claimed |
-| EXP-006 — Temporal provenance | G1 reference implementation and pilot | Synthetic pilot only; exploratory findings do not establish superiority |
+| EXP-006 — Temporal provenance | G1 reference implementation and pilot | Synthetic pilot only; exploratory findings do not establish superiority |\n| EXP-007 — Provenance- and time-constrained memory retrieval | G1 registered synthetic benchmark | Implementation and tests committed; first scheduled runtime result pending |
 
-See [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the applied programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
+See [EXP-007 — Provenance- and time-constrained memory retrieval](experiments/EXP-007-provenance-temporal-memory-retrieval/PROTOCOL.md), [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the applied programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
 
 ## Research standard
 
