@@ -4,9 +4,9 @@
 
 Vishn has two connected research commitments. The **general intelligence research programme** investigates general capabilities across language, mathematics, science, programming, reasoning, learning, planning and scientific research. The **operational systems programme** studies how an AI system can maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work and establish that an intended result occurred. Sesha is the first application of the latter.
 
-The frontier objective is to compete with leading general-purpose systems and contribute original work that advances AI research. This is an ambition, not a claim of current parity or superiority. Each programme must define precise problems, engage with prior work, expose assumptions, compare competent baselines and publish evidence for independent scrutiny.
+The programme objective is to compete with leading general-purpose systems and contribute original work that advances AI research. This is an ambition, not a claim of current parity or superiority. Each programme must define precise problems, engage with prior work, expose assumptions, compare competent baselines and publish evidence for independent scrutiny.
 
-## Frontier intelligence programme
+## General intelligence research programme
 
 The programme is defined in [GENERAL-INTELLIGENCE-PROGRAMME.md](GENERAL-INTELLIGENCE-PROGRAMME.md). It establishes a capability map, research questions, candidate architecture hypotheses, evaluation stages and explicit limits on public claims.
 
