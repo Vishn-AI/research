@@ -10,7 +10,7 @@ It is deliberately modest. Version 0.1 defines an executable declarative subset.
 - `runtime/interpreter.mjs` — deterministic reference interpreter; no eval, dynamic imports or arbitrary code execution.
 - `runtime/interpreter.test.mjs` — executable conformance and failure tests.
 - `examples/research-cycle.ced.json` — a small state-transition system.
-- `experiments/EXP-001.md` — a falsifiable first experiment.
+- `experiments/EXP-001.md` — the full falsifiable experiment protocol.\n- `experiments/EXP-001A.md` and `experiments/exp001-runner.mjs` — an executable seeded differential pilot.
 
 ## Run
 
@@ -18,7 +18,7 @@ Requires Node.js 20 or later. From the repository root:
 
 ```bash
 node --test CED-001/runtime/interpreter.test.mjs
-node CED-001/runtime/interpreter.mjs CED-001/examples/research-cycle.ced.json
+node CED-001/runtime/interpreter.mjs CED-001/examples/research-cycle.ced.json\nnpm run ced:experiment
 ```
 
 ## v0.1 execution model
