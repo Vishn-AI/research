@@ -94,7 +94,8 @@ test("detects event-chain tampering", async () => {
 });
 
 test("enforces a hard cycle budget", async () => {
-  const kernel = createSeedKernel(base, {
+  const budgetManifest = { ...base, tasks: [{ ...base.tasks[0], maxAttempts: 2 }] };
+  const kernel = createSeedKernel(budgetManifest, {
     capabilities: { inspect: async () => { throw new Error("temporary"); } },
     verifiers: adapters.verifiers,
     maxCycles: 1
