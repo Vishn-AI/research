@@ -3,11 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test exp-005-dve/simulator.test.mjs benchmarks/frontier-eval/runner.test.mjs benchmarks/frontier-eval/score.test.mjs CED-001/runtime/interpreter.test.mjs",
+    "test": "node --test exp-005-dve/simulator.test.mjs benchmarks/frontier-eval/runner.test.mjs benchmarks/frontier-eval/score.test.mjs CED-001/runtime/interpreter.test.mjs CED-001/experiments/exp001-runner.test.mjs",
     "simulate": "node exp-005-dve/simulator.mjs",
     "eval:frontier": "node benchmarks/frontier-eval/runner.mjs",
     "eval:score": "node benchmarks/frontier-eval/score.mjs",
-    "ced:run": "node CED-001/runtime/interpreter.mjs CED-001/examples/research-cycle.ced.json"
+    "ced:run": "node CED-001/runtime/interpreter.mjs CED-001/examples/research-cycle.ced.json",
+    "ced:experiment": "node CED-001/experiments/exp001-runner.mjs --seed=20261225 --cases=500"
   },
   "engines": {
     "node": ">=20"
