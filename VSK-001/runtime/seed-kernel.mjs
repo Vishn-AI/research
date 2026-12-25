@@ -204,6 +204,9 @@ export function createSeedKernel(manifest, {
       if (["complete", "failed", "blocked", "budget_exhausted"].includes(result.status)) break;
       result = await cycle();
     }
+    if (!["complete", "failed", "blocked", "budget_exhausted"].includes(result.status) && state.cycles >= maxCycles) {
+      result = await cycle();
+    }
     return result;
   }
 
