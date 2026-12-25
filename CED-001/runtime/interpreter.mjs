@@ -1,14 +1,16 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 
 const hasOwn = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
 const clone = (value) => structuredClone(value);
 const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+const forbiddenPathParts = new Set(["__proto__", "prototype", "constructor"]);
 
 function pathParts(path) {
   if (typeof path !== "string" || path.length === 0) throw new Error("Path must be a non-empty string");
   const parts = path.split(".");
-  if (parts.some((part) => !/^[A-Za-z_][A-Za-z0-9_-]*$/.test(part))) {
+  if (parts.some((part) => !/^[A-Za-z_][A-Za-z0-9_-]*$/.test(part) || forbiddenPathParts.has(part))) {
     throw new Error(`Invalid path: ${path}`);
   }
   return parts;
@@ -45,9 +47,14 @@ function writePath(root, path, value, { increment = false } = {}) {
 
 function validatePredicate(predicate, label) {
   if (!predicate || typeof predicate !== "object" || Array.isArray(predicate)) throw new Error(`${label} must be an object`);
-  pathParts(predicate.path);
-  const allowed = new Set(["exists", "eq", "gte", "lte"]);
+  const allowed = new Set(["exists", "eq", "gte", "lte", "implies"]);
   if (!allowed.has(predicate.op)) throw new Error(`Unsupported predicate operator: ${predicate.op}`);
+  if (predicate.op === "implies") {
+    validatePredicate(predicate.if, `${label}.if`);
+    validatePredicate(predicate.then, `${label}.then`);
+    return;
+  }
+  pathParts(predicate.path);
   if (predicate.op === "exists" && typeof predicate.value !== "boolean") throw new Error(`${label}.exists requires a boolean value`);
   if (predicate.op === "gte" || predicate.op === "lte") {
     if (typeof predicate.value !== "number" || !Number.isFinite(predicate.value)) throw new Error(`${label} requires a finite numeric value`);
@@ -113,6 +120,9 @@ export function validateProgram(program) {
 
 export function evaluatePredicate(state, predicate) {
   validatePredicate(predicate, "Predicate");
+  if (predicate.op === "implies") {
+    return !evaluatePredicate(state, predicate.if) || evaluatePredicate(state, predicate.then);
+  }
   const result = readPath(state, predicate.path);
   switch (predicate.op) {
     case "exists": return result.exists === predicate.value;
@@ -128,12 +138,7 @@ export function createRuntime(program) {
   const state = clone(program.initialState);
   const failures = program.invariants.filter((item) => !evaluatePredicate(state, item.predicate));
   if (failures.length) throw new Error(`Initial state violates invariants: ${failures.map((x) => x.id).join(", ")}`);
-  return {
-    program,
-    state,
-    events: [],
-    status: "ready"
-  };
+  return { program, state, events: [], status: "ready" };
 }
 
 export function applyTransition(runtime, transitionId) {
@@ -191,7 +196,7 @@ export function runDeterministically(runtime, { maxSteps = 100 } = {}) {
   return { status: "step_limit", steps, state: clone(runtime.state), events: clone(runtime.events) };
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const path = process.argv[2];
   if (!path) {
     console.error("Usage: node CED-001/runtime/interpreter.mjs <program.json>");
