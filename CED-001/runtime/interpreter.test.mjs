@@ -18,7 +18,11 @@ const base = () => ({
       { op: "set", path: "integrated", value: true }
     ] }
   ],
-  invariants: [{ id: "integration_requires_verification", predicate: { path: "stage", op: "eq", value: "verified" } }]
+  invariants: [{ id: "integration_requires_verification", predicate: {
+    op: "implies",
+    if: { path: "integrated", op: "eq", value: true },
+    then: { path: "stage", op: "eq", value: "verified" }
+  } }]
 });
 
 test("accepts a valid declarative program", () => assert.equal(validateProgram(base()), true));
