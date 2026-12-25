@@ -40,7 +40,11 @@
   "invariants": [
     {
       "id": "integration_requires_validation",
-      "predicate": {\n        "op": "implies",\n        "if": { "path": "candidate.integrated", "op": "eq", "value": true },\n        "then": { "path": "candidate.testsPassed", "op": "gte", "value": 1 }\n      }
+      "predicate": {
+        "op": "implies",
+        "if": { "path": "candidate.integrated", "op": "eq", "value": true },
+        "then": { "path": "candidate.testsPassed", "op": "gte", "value": 1 }
+      }
     }
   ]
 }
