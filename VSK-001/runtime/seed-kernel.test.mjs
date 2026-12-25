@@ -96,8 +96,9 @@ test("detects event-chain tampering", async () => {
 test("enforces a hard cycle budget", async () => {
   const kernel = createSeedKernel(base, {
     capabilities: { inspect: async () => { throw new Error("temporary"); } },
-    verifiers: adapters.verifiers
-  }, { maxCycles: 1 });
+    verifiers: adapters.verifiers,
+    maxCycles: 1
+  });
   const result = await kernel.run();
   assert.equal(result.status, "budget_exhausted");
 });
