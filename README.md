@@ -2,13 +2,13 @@
 
 **Scope:** Foundational and applied research into artificial intelligence and reliable operational systems.
 
-Vishn has two connected research commitments. The **frontier intelligence programme** investigates general capabilities across language, mathematics, science, programming, reasoning, learning, planning and scientific research. The **operational systems programme** studies how an AI system can maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work and establish that an intended result occurred. Sesha is the first application of the latter.
+Vishn has two connected research commitments. The **general intelligence research programme** investigates general capabilities across language, mathematics, science, programming, reasoning, learning, planning and scientific research. The **operational systems programme** studies how an AI system can maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work and establish that an intended result occurred. Sesha is the first application of the latter.
 
 The frontier objective is to compete with leading general-purpose systems and contribute original work that advances AI research. This is an ambition, not a claim of current parity or superiority. Each programme must define precise problems, engage with prior work, expose assumptions, compare competent baselines and publish evidence for independent scrutiny.
 
 ## Frontier intelligence programme
 
-The programme is defined in [FRONTIER-INTELLIGENCE-PROGRAMME.md](FRONTIER-INTELLIGENCE-PROGRAMME.md). It establishes a capability map, research questions, candidate architecture hypotheses, evaluation stages and explicit limits on public claims.
+The programme is defined in [GENERAL-INTELLIGENCE-PROGRAMME.md](GENERAL-INTELLIGENCE-PROGRAMME.md). It establishes a capability map, research questions, candidate architecture hypotheses, evaluation stages and explicit limits on public claims.
 
 The first shared evaluation instrument is the dependency-free adapter runner in [benchmarks/frontier-eval](benchmarks/frontier-eval/README.md). It records raw outputs, failures, hashes and latency. It does not score answers or establish capability. Domain datasets, validated rubrics, blind review and independent replication remain necessary.
 
