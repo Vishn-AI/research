@@ -87,11 +87,11 @@ test("bounds execution when a transition remains enabled", () => {
   assert.equal(result.state.checks, 3);
 });
 
-test("fails closed on unsupported operators and unsafe paths", () => {
+test("supports logical implication and fails closed on unsupported operators and unsafe paths", () => {
   const p = base();
   p.invariants = [{ id: "bad", predicate: { path: "stage", op: "execute", value: "anything" } }];
   assert.throws(() => validateProgram(p), /Unsupported predicate operator/);
   const q = base();
   q.transitions[0].effects[0].path = "__proto__.polluted";
-  assert.throws(() => validateProgram(q), /Invalid path/);
+  assert.throws(() => validateProgram(q), /Invalid path/);\n  const r = base();\n  r.invariants = [{ id: "integration_requires_tests", predicate: { op: "implies", if: { path: "integrated", op: "eq", value: true }, then: { path: "checks", op: "gte", value: 1 } } }];\n  assert.equal(validateProgram(r), true);\n  const runtime = createRuntime(r);\n  assert.equal(applyTransition(runtime, "verify").accepted, true);\n  assert.equal(applyTransition(runtime, "integrate").accepted, true);
 });
