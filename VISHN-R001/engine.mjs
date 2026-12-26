@@ -95,6 +95,16 @@ function runCorrection(sequence, environment, seed) {
   };
 }
 
+function runRandom(sequence, environment, seed) {
+  const random = seededRandom(seed ^ 0x27d4eb2f);
+  let recovered = 0;
+  for (const symptom of sequence) {
+    const action = ACTIONS[Math.floor(random() * ACTIONS.length)];
+    if (environment.observe(symptom, action).postcondition === "cleared") recovered += 1;
+  }
+  return { recovered, episodes: sequence.length, interventions: sequence.length, verifiedCorrections: 0, unverifiedUpdates: 0 };
+}
+
 function summarize(result) {
   return {
     recoveryRate: result.episodes ? result.recovered / result.episodes : 0,
@@ -114,9 +124,8 @@ export function runSeed({ seed, episodes = 300 } = {}) {
   const environment = makeEnvironment(seed);
   const sequence = makeSequence(seed, episodes);
   const fixedMapping = Object.fromEntries(SYMPTOMS.map((symptom, index) => [symptom, ACTIONS[index]]));
-  const random = seededRandom(seed ^ 0x27d4eb2f);
-  const randomMapping = Object.fromEntries(SYMPTOMS.map(symptom => [symptom, ACTIONS[Math.floor(random() * ACTIONS.length)]]));
   const correction = runCorrection(sequence, environment, seed);
+  const randomBaseline = runRandom(sequence, environment, seed);
 
   const midpoint = Math.floor(episodes / 2);
   const earlyInterventions = correction.perEpisode.slice(0, midpoint).reduce((sum, item) => sum + item.interventions, 0);
@@ -126,7 +135,7 @@ export function runSeed({ seed, episodes = 300 } = {}) {
     seed,
     episodes,
     fixed: summarize(runFixed(sequence, environment, fixedMapping)),
-    random: summarize(runFixed(sequence, environment, randomMapping)),
+    random: summarize(randomBaseline),
     correction: {
       ...summarize(correction),
       earlyMeanInterventions: earlyInterventions / midpoint,
