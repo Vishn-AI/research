@@ -62,6 +62,22 @@ The runner emits JSON with configuration, seed-level measurements, aggregate mea
 - The verifier is independent of the controller's stored association, but it shares the same synthetic environment.
 - No generalisation beyond this generator is established.
 
+## First reproducible run — 2026-12-26
+
+The registered CI evaluation completed **30 seeds × 300 episodes = 9,000 episodes**.
+
+| Condition | Mean recovery rate | Mean interventions per episode |
+|---|---:|---:|
+| Fixed one-shot policy | 14.31% | 1.0000 |
+| Random one-shot policy | 33.74% | 1.0000 |
+| Verified correction | 100.00% | 1.0124 |
+
+The correction policy stored three associations per run after verified postconditions, recorded zero unverified updates, and reduced mean intervention cost from 1.0249 in the first half to 1.0000 in the second half.
+
+**Interpretation:** In this exact simulator, bounded trial-and-verification plus caching recovered all generated episodes with a small exploration cost. The result is not evidence of general causal reasoning. The fixed baseline is a simple one-shot mapping, the environment is stationary and noiseless, and no held-out generator or real-world system was tested. No confidence interval or significance claim is reported.
+
+Reproducibility record: [GitHub Actions run 51937751925](https://github.com/Vishn-AI/research/actions/runs/51937751925). The run contains the archived `vishn-r001-report` artifact (90-day retention).
+
 ## Evidence gate
 
-This is a G1 implementation candidate once CI passes. G2 requires a pre-registered extension with noisy and non-stationary dynamics, confounding, delayed effects, stronger baselines, held-out generators, uncertainty estimates, and ablation tests. G3 requires an independent implementation or rerun. Until then, report only software behaviour on this simulator.
+**G1 synthetic evaluation completed.** G2 requires a pre-registered extension with noisy and non-stationary dynamics, confounding, delayed effects, stronger baselines, held-out generators, uncertainty estimates, and ablation tests. G3 requires an independent implementation or rerun. Until then, report only software behaviour on this simulator.
