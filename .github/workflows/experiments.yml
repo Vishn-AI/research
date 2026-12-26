@@ -5,6 +5,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
 permissions:
   contents: read
 jobs:
@@ -47,3 +49,22 @@ jobs:
       - name: Run semantic case suite
         working-directory: experiments/EXP-003-bitemporal-authority
         run: python run.py
+
+  vishn-r001:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run complete research regression suite
+        run: npm test
+      - name: Execute registered VISHN-R001 evaluation
+        run: npm run r001:run -- --out /tmp/vishn-r001-report.json
+      - name: Preserve reproducibility report
+        uses: actions/upload-artifact@v4
+        with:
+          name: vishn-r001-report
+          path: /tmp/vishn-r001-report.json
+          if-no-files-found: error
+          retention-days: 90
