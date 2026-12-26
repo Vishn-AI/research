@@ -50,7 +50,7 @@ The applied programme connects five technical questions:
 | EXP-004 — Correlated evidence | Executed synthetic study | Known provenance; binary assertions |
 | EXP-005 — Evidence-aware operational control | G0 protocol draft | Not executed; no results claimed |
 | EXP-006 — Temporal provenance | G1 reference implementation and pilot | Synthetic pilot only; exploratory findings do not establish superiority |\n| EXP-007 — Provenance- and time-constrained memory retrieval | G1 registered synthetic benchmark | Implementation and tests committed; first scheduled runtime result pending |
-| VISHN-R001 — Verified intervention-based self-correction | G1 implementation candidate | Synthetic stationary three-action simulator; no real-world or general causal claim |
+| VISHN-R001 — Verified intervention-based self-correction | G1 synthetic evaluation complete · 30 seeds × 300 episodes | 100% recovery in the registered simulator; fixed/random one-shot baselines 14.31%/33.74%; synthetic-only, no held-out generalisation |
 
 See [VISHN-R001 — Verified intervention-based self-correction](VISHN-R001/README.md) for the first bounded feedback-correction implementation and its synthetic test protocol. It is not evidence of general causal reasoning. See also [EXP-007 — Provenance- and time-constrained memory retrieval](experiments/EXP-007-provenance-temporal-memory-retrieval/PROTOCOL.md), [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the applied programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
 
