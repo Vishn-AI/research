@@ -54,6 +54,10 @@ The applied programme connects five technical questions:
 
 See [VISHN-R001 — Verified intervention-based self-correction](VISHN-R001/README.md) for the first bounded feedback-correction implementation and its synthetic test protocol. It is not evidence of general causal reasoning. See also [EXP-007 — Provenance- and time-constrained memory retrieval](experiments/EXP-007-provenance-temporal-memory-retrieval/PROTOCOL.md), [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the applied programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
 
+## Private researcher interface
+
+The local [Private Research Workbench](workbench/README.md) provides a browser UI for Genesis records, learning-runtime status, assessments and session inspection. It runs on loopback and keeps the runtime bearer token on the local server; it is not a public deployment.
+
 ## Research standard
 
 Every study must include:
