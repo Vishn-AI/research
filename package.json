@@ -10,7 +10,9 @@
     "ced:run": "node CED-001/runtime/interpreter.mjs CED-001/examples/research-cycle.ced.json",
     "ced:experiment": "node CED-001/experiments/exp001-runner.mjs --seed=20261225 --cases=500",
     "seed:test": "node --test VSK-001/runtime/seed-kernel.test.mjs",
-    "r001:run": "node VISHN-R001/run.mjs --seeds=30 --episodes=300"
+    "r001:run": "node VISHN-R001/run.mjs --seeds=30 --episodes=300",
+    "workbench:test": "node --test workbench/server.test.mjs",
+    "workbench": "node workbench/server.mjs"
   },
   "engines": {
     "node": ">=20"
