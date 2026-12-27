@@ -12,7 +12,7 @@ The programme is defined in [GENERAL-INTELLIGENCE-PROGRAMME.md](GENERAL-INTELLIG
 
 The first shared evaluation instrument is the dependency-free adapter runner in [benchmarks/frontier-eval](benchmarks/frontier-eval/README.md). It records raw outputs, failures, hashes and latency. It does not score answers or establish capability. Domain datasets, validated rubrics, blind review and independent replication remain necessary.
 
-## VSK-001 — Vishn Seed Kernel
+## GENESIS-001 — Research runtime\n\n[GENESIS-001](GENESIS-001/README.md) adds a preregistered paired-experiment runner and a tamper-evident research ledger. It requires disjoint training/evaluation seeds, runs baseline and candidate conditions on the same evaluation seeds, preserves per-run evidence hashes, and excludes unverified outputs from descriptive aggregates. It is a reproducibility instrument, not an intelligence claim. Run its tests with `node --test GENESIS-001/runtime/research-ledger.test.mjs`.\n\n## VSK-001 — Vishn Seed Kernel
 
 [VSK-001](VSK-001/README.md) is the first bounded autonomy kernel. It accepts an objective, schedules dependent tasks, accepts additional task proposals from a planner, invokes only registered capabilities, requires independent verification, records evidence and stops at explicit resource limits. It is an executable bootstrap prototype, not a self-modifying AGI. Its next gate is a sandboxed research-planner adapter and branch-only code-change workflow.
 
