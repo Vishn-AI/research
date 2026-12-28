@@ -9,6 +9,7 @@ const HOST = "127.0.0.1";
 const MAX_BODY = 100_000;
 export const ALLOWED_ROUTES = new Set([
   "GET /research", "GET /status", "GET /sessions", "GET /capabilities",
+  "GET /memory", "GET /conversation", "POST /conversation", "GET /core-research", "GET /vidh/status",
   "POST /research/objectives", "POST /research/hypotheses", "POST /research/sources",
   "POST /research/experiments", "POST /research/results", "POST /research/findings",
   "POST /teach", "POST /assessment", "POST /tick", "POST /pause", "POST /resume", "POST /lesson"
