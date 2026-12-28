@@ -61,7 +61,7 @@ land Q(X(t))
 land t < 	au.
 ]
 
-This predicate is a specification, not a claim that every provider exposes all required state or can enforce the predicate atomically.
+This predicate is a specification, not a claim that every provider exposes all required state or can enforce the predicate atomically. The equality checks are deliberately conservative: a version change invalidates the envelope even when a later semantic comparison might show that the changed value is immaterial. A future study may test selective invalidation, but it must define how equivalence is established and who is authorised to assert it.
 
 A naïve controller checks (V(o,t_v)) and then invokes (a). The unsafe interval is:
 
@@ -168,9 +168,15 @@ Before a confirmatory run:
 
 ## 7. Prior work and novelty boundary
 
-The proposal is adjacent to established work on time-of-check/time-of-use vulnerabilities, optimistic concurrency control, transaction validation, capability security, leases, fencing tokens, idempotent APIs, workflow authorisation and runtime verification.
+The proposal is adjacent to established work on time-of-check/time-of-use vulnerabilities, optimistic concurrency control, transaction validation, capability security, leases, fencing tokens, idempotent APIs, workflow authorisation and runtime verification. Several recent agent-evaluation studies also examine process evidence, monitoring and verification across long-running tasks. These are relevant comparators, not evidence that the present mechanism is novel.
 
-The current targeted prior-art map is incomplete. The name *Decision Validity Envelope* is provisional. Combining known controls does not, by itself, constitute a research contribution.
+- [AgentMonBench — What Did the Agent Actually Do?](https://arxiv.org/abs/2610.06406) studies monitoring consequential agent decisions and source-linked evidence.
+- [BAVAR: Strategic Verification for Long-Running LLM Agents](https://www.mdpi.com/2673-6470/6/4/95) examines verification allocation and lifecycle controls.
+- [Verification Transport](https://borowiecki.dev/pdf/2611.18471) studies verifier reliability across abstraction boundaries.
+- [Agentic Execution Assurance](https://saridakisstamatischristos.github.io/publications/agentic-execution-assurance/agentic-execution-assurance.pdf) examines observation-bounded certification and runtime enforcement.
+- [CWE-367: Time-of-check Time-of-use Race Condition](https://cwe.mitre.org/data/definitions/367.html) describes the underlying class of race condition.
+
+This is a short, targeted reading list, not a systematic review. The repository's [prior-art map](2026-12-23-decision-validity-prior-art.md) records additional adjacent work and review limitations. The name *Decision Validity Envelope* is provisional. Combining known controls does not, by itself, constitute a research contribution.
 
 A defensible contribution would require all of the following:
 
@@ -182,7 +188,7 @@ A defensible contribution would require all of the following:
 
 If those conditions are not met, the contribution claim must be narrowed or withdrawn.
 
-## 8. Current status and limitations
+## 8. Related work and novelty boundary
 
 The repository contains a deterministic synthetic development simulator and unit tests for the EXP-005 mechanism comparison. The simulator's default event probabilities are arbitrary development parameters. It is not calibrated to production traces and does not establish real-world failure rates.
 
@@ -190,13 +196,21 @@ The current simulator assumes independent events, one operation per episode and 
 
 **Status: G0 / formalisation and simulator development.** No confirmatory result, independent replication, production validation or novelty claim is asserted.
 
-## 9. Decision rule for the research programme
+## 9. Current status and limitations
+
+The repository contains a deterministic synthetic development simulator and unit tests for an earlier mechanism comparison. The current harness samples validity-changing events at episode level; it does **not** yet schedule a change between the final validation and the effect. It therefore cannot test the validation-to-effect race described in this note, cannot evaluate target-side atomic commit semantics, and cannot establish H1 or H2.
+
+The simulator uses arbitrary development probabilities. It is not calibrated to production traces. It assumes independent events, one operation per episode and an idealised verifier. It does not yet model correlated disturbances, multi-step dependency graphs, clock skew, malicious sources, network partitions, rollback, or realistic provider-side atomicity.
+
+**Status: G0 / formalisation and simulator development.** No confirmatory result, independent replication, production validation or novelty claim is asserted.
+
+## 10. Decision rule for the research programme
 
 Proceed to a confirmatory study only when the formal model, target semantics, baseline implementations, counterexamples and analysis plan are frozen. If the mechanism cannot distinguish itself from an ordinary conditional transaction or fencing protocol, report that result and redirect the programme.
 
 The objective is not to give a familiar systems technique a new name. It is to determine exactly what an agent runtime can guarantee at the boundary where reasoning becomes an external effect.
 
-## References and reading map
+## 11. References and reading map
 
 The following areas require primary-source review before submission: TOCTOU and race-condition analysis; optimistic concurrency control and transaction validation; distributed leases and fencing; capability revocation and delegated authority; idempotent request semantics; runtime verification and postcondition checking.
 
