@@ -170,6 +170,12 @@ Before a confirmatory run:
 
 The proposal is adjacent to established work on time-of-check/time-of-use vulnerabilities, optimistic concurrency control, transaction validation, capability security, leases, fencing tokens, idempotent APIs, workflow authorisation and runtime verification. Several recent agent-evaluation studies also examine process evidence, monitoring and verification across long-running tasks. These are relevant comparators, not evidence that the present mechanism is novel.
 
+Foundational systems work must be treated as a direct baseline, not background decoration:
+
+- H. T. Kung and J. T. Robinson (1981), [On optimistic methods for concurrency control](https://doi.org/10.1145/319566.319567), *ACM Transactions on Database Systems*, 6(2), 213–226.
+- M. P. Herlihy and J. M. Wing (1990), [Linearizability: A correctness condition for concurrent objects](https://doi.org/10.1145/78969.78972), *ACM Transactions on Programming Languages and Systems*, 12(3), 463–492.
+- C. G. Gray and D. R. Cheriton (1989), [Leases: An efficient fault-tolerant mechanism for distributed file cache consistency](https://doi.org/10.1145/74851.74870), *Proceedings of the 12th ACM Symposium on Operating Systems Principles*, 202–210.
+
 - [AgentMonBench — What Did the Agent Actually Do?](https://arxiv.org/abs/2610.06406) studies monitoring consequential agent decisions and source-linked evidence.
 - [BAVAR: Strategic Verification for Long-Running LLM Agents](https://www.mdpi.com/2673-6470/6/4/95) examines verification allocation and lifecycle controls.
 - [Verification Transport](https://borowiecki.dev/pdf/2611.18471) studies verifier reliability across abstraction boundaries.
