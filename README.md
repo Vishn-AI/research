@@ -48,7 +48,7 @@ The applied programme connects five technical questions:
 | EXP-002 — Evidence-bound decisions | Executed synthetic study | Known-authority simulator only |
 | EXP-003 — Bitemporal authority | Executed semantic study | Six constructed histories; not a statistical estimate |
 | EXP-004 — Correlated evidence | Executed synthetic study | Known provenance; binary assertions |
-| EXP-005 — Decision validity across the validation-to-effect gap | G0 formalisation and simulator development | Synthetic development harness and tests exist; no confirmatory result claimed |
+| EXP-005 — Decision validity across the validation-to-effect gap | G0 formalisation and simulator development | Earlier synthetic mechanism harness and tests exist; validation-to-effect timing is not modelled yet; no confirmatory result claimed |
 | EXP-006 — Temporal provenance | G1 reference implementation and pilot | Synthetic pilot only; exploratory findings do not establish superiority |\n| EXP-007 — Provenance- and time-constrained memory retrieval | G1 registered synthetic benchmark | Implementation and tests committed; first scheduled runtime result pending |
 | VISHN-R001 — Verified intervention-based self-correction | G1 synthetic evaluation complete · 30 seeds × 300 episodes | 100% recovery in the registered simulator; fixed/random one-shot baselines 14.31%/33.74%; synthetic-only, no held-out generalisation |
 
