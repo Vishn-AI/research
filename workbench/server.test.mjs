@@ -8,6 +8,11 @@ test("allows only explicit research and operator routes", () => {
   assert.equal(isAllowedRoute("POST", "/assessment"), true);
   assert.equal(isAllowedRoute("POST", "/tick"), true);
   assert.equal(isAllowedRoute("GET", "/sessions/session-01"), true);
+  assert.equal(isAllowedRoute("GET", "/memory"), true);
+  assert.equal(isAllowedRoute("GET", "/conversation"), true);
+  assert.equal(isAllowedRoute("POST", "/conversation"), true);
+  assert.equal(isAllowedRoute("GET", "/core-research"), true);
+  assert.equal(isAllowedRoute("GET", "/vidh/status"), true);
 });
 
 test("rejects arbitrary paths, traversal and unsupported methods", () => {
@@ -16,4 +21,6 @@ test("rejects arbitrary paths, traversal and unsupported methods", () => {
   assert.equal(isAllowedRoute("DELETE", "/research"), false);
   assert.equal(isAllowedRoute("GET", "/sessions/../../secrets"), false);
   assert.equal(isAllowedRoute("POST", "/research/../pause"), false);
+  assert.equal(isAllowedRoute("POST", "/vidh/status"), false);
+  assert.equal(isAllowedRoute("DELETE", "/conversation"), false);
 });
