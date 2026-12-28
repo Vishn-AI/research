@@ -188,15 +188,7 @@ A defensible contribution would require all of the following:
 
 If those conditions are not met, the contribution claim must be narrowed or withdrawn.
 
-## 8. Related work and novelty boundary
-
-The repository contains a deterministic synthetic development simulator and unit tests for the EXP-005 mechanism comparison. The simulator's default event probabilities are arbitrary development parameters. It is not calibrated to production traces and does not establish real-world failure rates.
-
-The current simulator assumes independent events, one operation per episode and an idealised verifier. It does not yet model correlated disturbances, multi-step dependency graphs, clock skew, malicious sources, network partitions, rollback, or realistic provider-side atomicity. It must not be used to claim external validity.
-
-**Status: G0 / formalisation and simulator development.** No confirmatory result, independent replication, production validation or novelty claim is asserted.
-
-## 9. Current status and limitations
+## 8. Current status and limitations
 
 The repository contains a deterministic synthetic development simulator and unit tests for an earlier mechanism comparison. The current harness samples validity-changing events at episode level; it does **not** yet schedule a change between the final validation and the effect. It therefore cannot test the validation-to-effect race described in this note, cannot evaluate target-side atomic commit semantics, and cannot establish H1 or H2.
 
@@ -204,13 +196,13 @@ The simulator uses arbitrary development probabilities. It is not calibrated to 
 
 **Status: G0 / formalisation and simulator development.** No confirmatory result, independent replication, production validation or novelty claim is asserted.
 
-## 10. Decision rule for the research programme
+## 9. Decision rule for the research programme
 
 Proceed to a confirmatory study only when the formal model, target semantics, baseline implementations, counterexamples and analysis plan are frozen. If the mechanism cannot distinguish itself from an ordinary conditional transaction or fencing protocol, report that result and redirect the programme.
 
 The objective is not to give a familiar systems technique a new name. It is to determine exactly what an agent runtime can guarantee at the boundary where reasoning becomes an external effect.
 
-## 11. References and reading map
+## 10. References and reading map
 
 The following areas require primary-source review before submission: TOCTOU and race-condition analysis; optimistic concurrency control and transaction validation; distributed leases and fencing; capability revocation and delegated authority; idempotent request semantics; runtime verification and postcondition checking.
 
