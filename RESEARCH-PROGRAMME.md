@@ -85,9 +85,9 @@ Tracks must converge on shared task definitions and system interfaces. A taxonom
 - **EXP-002 — Evidence-bound decisions:** executed synthetic mechanism study. It demonstrates a trade-off under a known-authority generator; it does not establish production reliability.
 - **EXP-003 — Bitemporal authority:** executed semantic study over six constructed histories. It demonstrates temporal counterexamples, not statistical superiority.
 - **EXP-004 — Correlated evidence:** executed synthetic mechanism study. It demonstrates the effect of known source-copying structure under a binary generator; it does not solve unknown lineage.
-- **EXP-005 — Evidence-aware operational control:** G0 protocol draft. It proposes an end-to-end study of evidence, selective inspection, coordination, execution, verification and recovery. It has not been executed.
+- **EXP-005 — Decision validity across the validation-to-effect gap:** G0 formalisation and simulator development. A deterministic synthetic development harness and unit tests exist. The harness is not calibrated to production traces and no confirmatory result has been produced.
 
-The experiment index and exact evidence boundaries are maintained in the repository README.
+The current EXP-005 working paper formalises the interval between final validation and an external effect, distinguishes observational revalidation from target-enforced conditional commit, fencing, idempotency and postcondition verification, and proposes falsifiable hypotheses. It does not claim novelty or report empirical findings. Read [The validation-to-effect gap in agentic operations](research-notes/2026-12-28-validation-to-effect-gap.md).\n\nThe experiment index and exact evidence boundaries are maintained in the repository README.
 
 ## 7. Required baselines
 
