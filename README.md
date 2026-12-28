@@ -2,7 +2,7 @@
 
 **Scope:** Foundational and applied research into artificial intelligence and reliable operational systems.
 
-Vishn has two connected research commitments. The **general intelligence research programme** investigates general capabilities across language, mathematics, science, programming, reasoning, learning, planning and scientific research. The **operational systems programme** studies how an AI system can maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work and establish that an intended result occurred. Sesha is the first application of the latter.
+Vishn has two connected research commitments. The **general intelligence research programme** investigates general capabilities across language, mathematics, science, programming, reasoning, learning, planning and scientific research. The **operational systems programme** studies how an AI system can maintain a justified model of a changing organisation, decide what it is safe to do, coordinate work and establish that an intended result occurred. VIDH is the first application of the latter.
 
 The programme objective is to compete with leading general-purpose systems and contribute original work that advances AI research. This is an ambition, not a claim of current parity or superiority. Each programme must define precise problems, engage with prior work, expose assumptions, compare competent baselines and publish evidence for independent scrutiny.
 
@@ -48,11 +48,11 @@ The applied programme connects five technical questions:
 | EXP-002 — Evidence-bound decisions | Executed synthetic study | Known-authority simulator only |
 | EXP-003 — Bitemporal authority | Executed semantic study | Six constructed histories; not a statistical estimate |
 | EXP-004 — Correlated evidence | Executed synthetic study | Known provenance; binary assertions |
-| EXP-005 — Evidence-aware operational control | G0 protocol draft | Not executed; no results claimed |
+| EXP-005 — Decision validity across the validation-to-effect gap | G0 formalisation and simulator development | Synthetic development harness and tests exist; no confirmatory result claimed |
 | EXP-006 — Temporal provenance | G1 reference implementation and pilot | Synthetic pilot only; exploratory findings do not establish superiority |\n| EXP-007 — Provenance- and time-constrained memory retrieval | G1 registered synthetic benchmark | Implementation and tests committed; first scheduled runtime result pending |
 | VISHN-R001 — Verified intervention-based self-correction | G1 synthetic evaluation complete · 30 seeds × 300 episodes | 100% recovery in the registered simulator; fixed/random one-shot baselines 14.31%/33.74%; synthetic-only, no held-out generalisation |
 
-See [VISHN-R001 — Verified intervention-based self-correction](VISHN-R001/README.md) for the first bounded feedback-correction implementation and its synthetic test protocol. It is not evidence of general causal reasoning. See also [EXP-007 — Provenance- and time-constrained memory retrieval](experiments/EXP-007-provenance-temporal-memory-retrieval/PROTOCOL.md), [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the applied programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
+See [VISHN-R001 — Verified intervention-based self-correction](VISHN-R001/README.md) for the first bounded feedback-correction implementation and its synthetic test protocol. It is not evidence of general causal reasoning. See also [EXP-007 — Provenance- and time-constrained memory retrieval](experiments/EXP-007-provenance-temporal-memory-retrieval/PROTOCOL.md), [RESEARCH-PROGRAMME.md](RESEARCH-PROGRAMME.md) for the applied programme, the [EXP-005 protocol](experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md), the [28 December working paper on the validation-to-effect gap](research-notes/2026-12-28-validation-to-effect-gap.md), and the [23 December prior-art map](research-notes/2026-12-23-decision-validity-prior-art.md). The prior-art map is a targeted initial review, not a systematic review.
 
 ## Private researcher interface
 
